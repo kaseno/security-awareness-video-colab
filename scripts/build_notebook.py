@@ -113,7 +113,7 @@ EPISODE_ID = "ep01_91app_supply_chain_ai_attack"  #@param {type:"string"}
 
 # === 生成模式與畫質設定 ===
 RUN_MODE = "production_i2v"  #@param ["draft_preview", "production_t2v", "production_i2v"]
-RESOLUTION_PRESET = "480p_upscale_720p"  #@param ["480p_upscale_720p", "720p_native"]
+RESOLUTION_PRESET = "720p_native"  #@param ["480p_upscale_720p", "720p_native"]
 NUM_INFERENCE_STEPS = 40  #@param {type:"slider", min:20, max:50, step:5}
 GUIDANCE_SCALE = 5.0  #@param {type:"number"}
 
@@ -1366,7 +1366,7 @@ def build_notebook() -> dict[str, Any]:
         "metadata": {
             "colab": {
                 "provenance": [],
-                "gpuType": "L4",
+                "gpuType": "A100",
                 "machine_shape": "hm",
             },
             "kernelspec": {
