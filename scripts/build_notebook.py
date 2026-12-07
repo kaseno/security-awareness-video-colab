@@ -113,7 +113,7 @@ EPISODE_ID = "ep01_91app_supply_chain_ai_attack"  #@param {type:"string"}
 
 # === 生成模式與畫質設定 ===
 RUN_MODE = "production_i2v"  #@param ["draft_preview", "production_t2v", "production_i2v"]
-RESOLUTION_PRESET = "720p_native"  #@param ["480p_upscale_720p", "720p_native"]
+RESOLUTION_PRESET = "auto"  #@param ["auto", "480p_upscale_720p", "720p_native"]
 NUM_INFERENCE_STEPS = 40  #@param {type:"slider", min:20, max:50, step:5}
 GUIDANCE_SCALE = 5.0  #@param {type:"number"}
 
@@ -126,11 +126,31 @@ TTS_ENGINE = "kokoro_onnx"  #@param ["kokoro_onnx", "edge_tts"]
 KOKORO_VOICE = "auto (use storyboard)"  #@param ["auto (use storyboard)", "am_michael", "af_bella", "af_sarah", "am_adam", "bf_emma"]
 EDGE_VOICE = "auto (use storyboard)"  #@param ["auto (use storyboard)", "en-US-AndrewNeural", "en-US-AriaNeural", "en-US-GuyNeural", "en-GB-SoniaNeural"]
 
-# === 續傳與儲存設定 ===
+# === 續傳、儲存與自動釋放設定 ===
 USE_GOOGLE_DRIVE = True  #@param {type:"boolean"}
 DRIVE_BASE_DIR = "/content/drive/MyDrive/security_training_videos"  #@param {type:"string"}
 SKIP_EXISTING = True  #@param {type:"boolean"}
+AUTO_DISCONNECT_ON_FINISH = True  #@param {type:"boolean"}
 TEST_MAX_SHOTS = 0  #@param {type:"integer"}  # 0 = 全部鏡頭；建議首次設為 3 實測單鏡耗時與 CU
+
+# 檢查 GPU 狀態（先於 MODE_TAG 判定，支援 RESOLUTION_PRESET="auto" 自動依 GPU 選擇最佳解析度）
+if torch.cuda.is_available():
+    GPU_NAME = torch.cuda.get_device_name(0)
+    VRAM_GB = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
+    print(f"GPU 已偵測：{GPU_NAME} ({VRAM_GB:.1f} GB VRAM)")
+    if RUN_MODE != "draft_preview" and VRAM_GB < 20:
+        print("[WARN] 目前 GPU VRAM 小於 20GB（如 T4 16GB），執行 Wan2.2 5B 可能過慢或 OOM！建議切換至 L4 (24GB) 或 A100，或先跑 draft_preview。")
+else:
+    GPU_NAME = "CPU"
+    VRAM_GB = 0.0
+    print("[WARN] 未偵測到 GPU！請至 Colab『執行階段 → 變更執行階段類型』選擇 L4 或 A100 GPU。")
+
+EFFECTIVE_RESOLUTION = (
+    ("720p_native" if VRAM_GB >= 38 else "480p_upscale_720p")
+    if RESOLUTION_PRESET == "auto"
+    else RESOLUTION_PRESET
+)
+print(f"實際解析度模式：{EFFECTIVE_RESOLUTION}（設定值={RESOLUTION_PRESET}）")
 
 # 掛載 Google Drive（供斷線續傳與成品留存）
 if USE_GOOGLE_DRIVE:
@@ -144,8 +164,8 @@ if USE_GOOGLE_DRIVE:
 else:
     WORK_ROOT = Path("/content/work") / EPISODE_ID
 
-# 依 RUN_MODE + RESOLUTION_PRESET 隔離片段目錄（徹底防止草稿被誤當正式版！）
-MODE_TAG = RUN_MODE if RUN_MODE == "draft_preview" else f"{RUN_MODE}_{RESOLUTION_PRESET}"
+# 依 RUN_MODE + EFFECTIVE_RESOLUTION 隔離片段目錄（徹底防止草稿被誤當正式版！）
+MODE_TAG = RUN_MODE if RUN_MODE == "draft_preview" else f"{RUN_MODE}_{EFFECTIVE_RESOLUTION}"
 
 REPO_DIR = Path("/content/repo")
 AUDIO_DIR = WORK_ROOT / "audio"
@@ -203,20 +223,9 @@ def find_tc_font_and_index() -> tuple[str, int, str, int, str]:
 FONT_BOLD_PATH, FONT_BOLD_INDEX, FONT_REG_PATH, FONT_REG_INDEX, FONT_TC_FAMILY = find_tc_font_and_index()
 print(f"繁中字型鎖定成功：{FONT_TC_FAMILY}（Bold index={FONT_BOLD_INDEX}, Regular index={FONT_REG_INDEX}）")
 
-# 檢查 GPU 狀態
-if torch.cuda.is_available():
-    GPU_NAME = torch.cuda.get_device_name(0)
-    VRAM_GB = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
-    print(f"GPU 已偵測：{GPU_NAME} ({VRAM_GB:.1f} GB VRAM)")
-    if RUN_MODE != "draft_preview" and VRAM_GB < 20:
-        print("[WARN] 目前 GPU VRAM 小於 20GB（如 T4 16GB），執行 Wan2.2 5B 可能過慢或 OOM！建議切換至 L4 (24GB) 或 A100，或先跑 draft_preview。")
-else:
-    GPU_NAME = "CPU"
-    VRAM_GB = 0.0
-    print("[WARN] 未偵測到 GPU！請至 Colab『執行階段 → 變更執行階段類型』選擇 L4 或 A100 GPU。")
-
 print(f"工作根目錄：{WORK_ROOT}")
 print(f"當前模式輸出目錄：{AI_CLIP_DIR}")
+print(f"完成後自動釋放 GPU：{'啟用' if AUTO_DISCONNECT_ON_FINISH else '關閉'}")
 """
 
 CELL_04_LOAD_STORYBOARD = r"""
@@ -1105,7 +1114,7 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
             print(f"GPU VRAM={VRAM_GB:.1f}GB (<70GB)，已啟用 enable_model_cpu_offload() + VAE Tiling 確保穩定不 OOM。")
 
         mod_value = wan_pipe.vae_scale_factor_spatial * wan_pipe.transformer.config.patch_size[1]
-        if RESOLUTION_PRESET == "720p_native":
+        if EFFECTIVE_RESOLUTION == "720p_native":
             gen_w = (1280 // mod_value) * mod_value
             gen_h = (704 // mod_value) * mod_value
         else:
@@ -1341,21 +1350,38 @@ print(f"外掛繁中字幕檔（SRT）  ：{srt_path}")
 """
 
 CELL_10_PREVIEW = r"""
-#@title 9. 成品預覽與下載（Colab 內建播放器）
+#@title 9. 成品預覽與自動釋放 Colab 執行階段（停止扣 CU）
+import os
+import time
 from IPython.display import HTML, display
 from base64 import b64encode
 
 print(f"成片位置：{final_mp4}")
-print("若已掛載 Google Drive，成品與 SRT 字幕皆已自動同步儲存至你的雲端硬碟！")
+print("若已掛載 Google Drive，成品與 SRT 字幕皆已同步儲存至你的雲端硬碟！")
 
-# 僅在檔案 <= 15MB 時使用 base64 內嵌預覽，避免過大資料拖慢 Colab 瀏覽器分頁
-if final_mp4.exists() and final_mp4.stat().st_size <= 15 * 1024 * 1024:
+# 僅在檔案 <= 15MB 且不立即斷線時內嵌預覽
+if not AUTO_DISCONNECT_ON_FINISH and final_mp4.exists() and final_mp4.stat().st_size <= 15 * 1024 * 1024:
     b64 = b64encode(final_mp4.read_bytes()).decode("ascii")
     display(HTML(f'<video width="800" controls><source src="data:video/mp4;base64,{b64}" type="video/mp4"></video>'))
 else:
-    print("檔案大於 15MB，建議直接從 Google Drive 開啟播放（最流暢），或取消下行註解觸發瀏覽器下載。")
-    # from google.colab import files
-    # files.download(str(final_mp4))
+    print("成品請直接從 Google Drive 開啟播放與下載。")
+
+if AUTO_DISCONNECT_ON_FINISH:
+    if not USE_GOOGLE_DRIVE:
+        print("[WARN] 未掛載 Google Drive，為避免成品遺失，已略過自動釋放執行階段！請先手動下載檔案後再關閉執行階段。")
+    elif not is_valid_media(final_mp4):
+        print("[WARN] 找不到有效成品檔案，已略過自動釋放執行階段以便你檢查日誌。")
+    else:
+        print("正在將檔案完整寫入 Google Drive（等待 15 秒同步緩衝）...")
+        os.sync()
+        time.sleep(15)
+        try:
+            from google.colab import drive, runtime
+            drive.flush_and_unmount()
+            print("Google Drive 已安全同步卸載，立即呼叫 runtime.unassign() 釋放 GPU 停止扣 CU！")
+            runtime.unassign()
+        except Exception as exc:
+            print(f"[WARN] 自動釋放失敗（可能非 Colab 環境）：{exc}，請手動於選單中斷並刪除執行階段。")
 """
 
 
@@ -1366,8 +1392,7 @@ def build_notebook() -> dict[str, Any]:
         "metadata": {
             "colab": {
                 "provenance": [],
-                "gpuType": "A100",
-                "machine_shape": "hm",
+                "gpuType": "L4",
             },
             "kernelspec": {
                 "display_name": "Python 3",
