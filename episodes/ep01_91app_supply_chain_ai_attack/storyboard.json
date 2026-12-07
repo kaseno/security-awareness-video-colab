@@ -1,0 +1,403 @@
+{
+  "schema_version": "1.1",
+  "episode_id": "ep01_91app_supply_chain_ai_attack",
+  "title_zh": "一個未更新的內部工具，最多 480 萬人可能受影響：從 91APP AI 滲透事件看全員資安防線",
+  "title_en": "One Unpatched Tool, Up to 4.8 Million Consumers at Risk: Lessons from the 91APP AI-Driven Breach",
+  "target_audience": "全體員工",
+  "language": {
+    "narration": "en-US",
+    "subtitles": "zh-TW"
+  },
+  "video_spec": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "ai_max_clip_seconds": 5.04,
+    "transition_seconds": 0.25,
+    "shot_pad_seconds": 0.35
+  },
+  "tts_defaults": {
+    "kokoro_voice": "am_michael",
+    "kokoro_speed": 1.0,
+    "edge_voice": "en-US-AndrewNeural",
+    "edge_rate": "+0%"
+  },
+  "style_anchor": "Cinematic corporate documentary, photorealistic Taipei tech aesthetic, deep navy and teal grading with amber-crimson accents, anamorphic depth of field, smooth stabilized camera",
+  "negative_prompt": "text, words, letters, numbers, watermark, subtitles, logo, UI text, blurry, low quality, distorted faces, deformed hands, static frame, jitter, flickering, overexposed, cartoon, anime",
+  "shots": [
+    {
+      "id": "S01",
+      "chapter": "Ch.1 開場與事件衝擊",
+      "type": "infographic_card",
+      "narration_en": "In October 2026, a single unpatched internal tool sparked a major Taiwanese e-commerce data breach.",
+      "subtitles_zh": [
+        "2026 年 10 月，一個未修補的內部工具，",
+        "引發台灣一起重大電商個資外洩事件。"
+      ],
+      "card": {
+        "layout": "title",
+        "badge": "資安意識訓練｜真實案例解析 EP01",
+        "headline": "一個未更新的內部工具，最多 480 萬人可能受影響",
+        "subheadline": "從 91APP AI 自主滲透事件看全員資安防線",
+        "accent_color": "#38BDF8",
+        "footer": "2026 年 10 月真實案例｜全體員工必修"
+      }
+    },
+    {
+      "id": "S02",
+      "chapter": "Ch.1 開場與事件衝擊",
+      "type": "ai_video",
+      "seed": 1002,
+      "narration_en": "Starting the very next day, brands began reporting suspicious customer scam texts.",
+      "subtitles_zh": [
+        "入侵隔天起，陸續有品牌客戶通報",
+        "消費者收到冒名詐騙訊息。"
+      ],
+      "image_prompt": "A young Taiwanese shopper sitting in a Taipei cafe at dusk looking concerned at a glowing smartphone, warm amber alert light on face, rain-kissed street bokeh outside",
+      "video_prompt": "Slow dolly-in close-up of a young Taiwanese shopper in a Taipei cafe at dusk looking worried at a glowing smartphone, subtle amber-red light on face, city bokeh outside, natural subtle movement"
+    },
+    {
+      "id": "S03",
+      "chapter": "Ch.1 開場與事件衝擊",
+      "type": "ai_video",
+      "seed": 1003,
+      "narration_en": "The target was 91APP, a retail cloud powering over a thousand brands.",
+      "subtitles_zh": [
+        "受害者是台灣電商雲端商 91APP，",
+        "背後支撐著超過上千家線上品牌。"
+      ],
+      "image_prompt": "Modern enterprise cloud server room aisle with symmetrical glass racks glowing sapphire blue, one distant rack softly pulsing crimson warning light, architectural documentary photography",
+      "video_prompt": "Smooth forward tracking shot down a modern cloud server room aisle, racks glowing sapphire blue while a subtle crimson warning light pulses softly in the distance, atmospheric depth"
+    },
+    {
+      "id": "S04",
+      "chapter": "Ch.1 開場與事件衝擊",
+      "type": "infographic_card",
+      "narration_en": "Maximum potential impact reached 1,329 brands and up to 4.8 million consumers—though passwords and credit cards were not in that database.",
+      "subtitles_zh": [
+        "最大可能波及 1,329 品牌、約 480 萬人；",
+        "該資料庫不含密碼與信用卡資料。"
+      ],
+      "card": {
+        "layout": "metrics",
+        "badge": "事件最大可能影響範圍（2026/10/29 公布，不代表全員均外洩）",
+        "headline": "Commerce Cloud 短期訂單資料庫遭入侵",
+        "metrics": [
+          { "value": "1,329", "label": "最大可能波及品牌數" },
+          { "value": "最多 480 萬", "label": "最大可能受影響消費者（4,798,255 人）" },
+          { "value": "18 個月", "label": "涵蓋期間：2025/04/04 – 2026/10/14" }
+        ],
+        "note_risk": "潛在風險資料：姓名、電話、配送地址、Email、訂單紀錄",
+        "note_ok": "未受影響：該資料庫不含密碼、信用卡與支付資料（Payments / Marketing Cloud 未波及）",
+        "accent_color": "#F59E0B"
+      }
+    },
+    {
+      "id": "S05",
+      "chapter": "Ch.2 關鍵時間軸",
+      "type": "infographic_card",
+      "narration_en": "Intrusion began on October 3, scam reports started October 4, and 91APP blocked access on October 14.",
+      "subtitles_zh": [
+        "10/3 資料庫遭入侵、10/4 起通報詐騙，",
+        "直到 10/14 晚間才由 91APP 完成阻斷。"
+      ],
+      "card": {
+        "layout": "timeline",
+        "badge": "2026 年 10 月事件關鍵時間軸",
+        "headline": "從入侵到阻斷歷時 11 天，調查與揭露延續近一個月",
+        "events": [
+          { "date": "10/03", "title": "訂單資料庫遭入侵", "desc": "上午 11 時 Commerce Cloud 訂單資料庫遭未授權存取" },
+          { "date": "10/04", "title": "首次接獲詐騙通報", "desc": "品牌陸續通報顧客收到詐騙，初期排查聚焦外部節點" },
+          { "date": "10/14", "title": "確認內網破口並阻斷", "desc": "外部團隊進駐確認內部入侵，91APP 當晚完成阻斷" },
+          { "date": "10/22", "title": "18 天調查報告", "desc": "公布階段性鑑識發現與資安強化措施" },
+          { "date": "10/29", "title": "25 天報告與影響範圍", "desc": "公布最大可能影響 1,329 品牌、約 480 萬消費者" }
+        ],
+        "accent_color": "#EF4444"
+      }
+    },
+    {
+      "id": "S06",
+      "chapter": "Ch.2 關鍵時間軸",
+      "type": "ai_video",
+      "seed": 1006,
+      "narration_en": "Early missteps delayed detection until outside experts arrived and 91APP blocked access.",
+      "subtitles_zh": [
+        "前期調查方向誤判延誤了偵測，",
+        "直到外部團隊進駐確認後由 91APP 阻斷。"
+      ],
+      "image_prompt": "Cybersecurity analysts working intently in a dark modern operations center at night, curved screens glowing with abstract blue and red network graphs, moody over-the-shoulder shot",
+      "video_prompt": "Slow pan across cybersecurity analysts working intently at night in a dark glass operations center, curved screens glowing with abstract blue and red network graphs, focused typing motion"
+    },
+    {
+      "id": "S07",
+      "chapter": "Ch.2 關鍵時間軸",
+      "type": "ai_video",
+      "seed": 1007,
+      "narration_en": "91APP issued its 18-day report October 22, and full scope October 29.",
+      "subtitles_zh": [
+        "91APP 於 10/22 公布 18 天調查報告，",
+        "10/29 進一步公開最大可能影響範圍。"
+      ],
+      "image_prompt": "Crisis response executives around a glass table in a sunlit modern Taipei conference room reviewing briefings and glowing tablet charts, serious focused expressions, shallow focus",
+      "video_prompt": "Gentle camera glide across a serious leadership team around a glass conference table reviewing incident briefings and glowing abstract charts on tablets, natural daylight through windows"
+    },
+    {
+      "id": "S08",
+      "chapter": "Ch.2 關鍵時間軸",
+      "type": "ai_video",
+      "seed": 1008,
+      "narration_en": "Eleven days before containment—every delayed hour multiplies customer risk.",
+      "subtitles_zh": [
+        "從入侵到阻斷長達 11 天，",
+        "每多延誤一小時，客戶風險就倍增。"
+      ],
+      "image_prompt": "Minimalist glass hourglass in a dark navy studio with glowing amber light particles streaming rapidly downward, macro photography, dramatic chiaroscuro rim lighting",
+      "video_prompt": "Macro slow-motion shot of a minimalist glass hourglass in a dark navy studio, glowing amber and crimson light particles cascading swiftly downward, subtle camera orbit"
+    },
+    {
+      "id": "S09",
+      "chapter": "Ch.3 入侵路徑與 AI 攻擊解析",
+      "type": "infographic_card",
+      "narration_en": "How did attackers break in? Through a three-step chain inside the corporate network.",
+      "subtitles_zh": [
+        "駭客究竟怎麼進來的？",
+        "關鍵在於內網中環環相扣的三個步驟。"
+      ],
+      "card": {
+        "layout": "attack_chain",
+        "badge": "入侵路徑與 AI 滲透拆解",
+        "headline": "三步串聯破口 ＋ AI 自主滲透工具 ARTEX",
+        "steps": [
+          { "step": "STEP 1", "title": "未修補工具 Appsmith", "desc": "內部效率工具未及時修補漏洞，成為內網突破口" },
+          { "step": "STEP 2", "title": "橫向移動至 GitLab", "desc": "自內部程式碼管理平台取得資料庫存取金鑰" },
+          { "step": "STEP 3", "title": "存取訂單資料庫", "desc": "憑藉合法金鑰進入 Commerce Cloud 訂單資料庫" }
+        ],
+        "callout": "系統內發現 AI 自主滲透工具 ARTEX 痕跡：自動探測、串聯漏洞與橫向移動",
+        "accent_color": "#EF4444"
+      }
+    },
+    {
+      "id": "S10",
+      "chapter": "Ch.3 入侵路徑與 AI 攻擊解析",
+      "type": "ai_video",
+      "seed": 1010,
+      "narration_en": "Step one: an unpatched internal tool, Appsmith, opened the intranet door.",
+      "subtitles_zh": [
+        "第一步：未修補的內部工具 Appsmith，",
+        "成為攻擊者進入內網的初始破口。"
+      ],
+      "image_prompt": "Neglected workstation monitor in a dimmed corner of a modern office displaying an abstract glowing amber warning triangle over faded geometric tiles, dust motes in blue light",
+      "video_prompt": "Slow zoom toward a neglected monitor in a dim office corner, an abstract amber warning icon pulsing rhythmically as fine crimson digital ripples spread outward across the dark glass"
+    },
+    {
+      "id": "S11",
+      "chapter": "Ch.3 入侵路徑與 AI 攻擊解析",
+      "type": "ai_video",
+      "seed": 1011,
+      "narration_en": "Step two: moving inside, attackers pulled database keys from GitLab.",
+      "subtitles_zh": [
+        "第二步：攻擊者在內網橫向移動，",
+        "從 GitLab 取得了資料庫金鑰。"
+      ],
+      "image_prompt": "Glowing crimson light pulses traveling swiftly along dark glass fiber-optic conduits inside a futuristic server tunnel toward a luminous hexagonal code vault, cinematic CGI",
+      "video_prompt": "Dynamic smooth tracking shot following bright crimson light pulses racing along glass fiber-optic pathways inside a dark server conduit, converging on a glowing metallic vault node"
+    },
+    {
+      "id": "S12",
+      "chapter": "Ch.3 入侵路徑與 AI 攻擊解析",
+      "type": "ai_video",
+      "seed": 1012,
+      "narration_en": "Step three: those valid keys unlocked a Commerce Cloud order database.",
+      "subtitles_zh": [
+        "第三步：憑藉合法金鑰，",
+        "成功存取 Commerce Cloud 訂單資料庫。"
+      ],
+      "image_prompt": "Glowing translucent golden digital key hovering before a towering glass cylinder data vault filled with shimmering blue light particles inside a dark chamber, volumetric light",
+      "video_prompt": "Smooth cinematic shot of a luminous golden key rotating gently to unlock a towering translucent glass data cylinder, bright blue and amber light particles surging outward"
+    },
+    {
+      "id": "S13",
+      "chapter": "Ch.3 入侵路徑與 AI 攻擊解析",
+      "type": "ai_video",
+      "seed": 1013,
+      "narration_en": "Investigators also detected ARTEX, an autonomous AI penetration-testing tool.",
+      "subtitles_zh": [
+        "更令人警惕的是，系統內發現了",
+        "AI 自主滲透工具 ARTEX 的痕跡。"
+      ],
+      "image_prompt": "Futuristic autonomous AI neural core: intricate crystalline sphere of silver and electric cyan filaments projecting crimson laser scanning beams across dark server silhouettes",
+      "video_prompt": "Slow orbital shot around an autonomous crystalline AI neural core pulsing with silver-cyan energy, firing rapid crimson scanning beams across dark server racks in synchronized waves"
+    },
+    {
+      "id": "S14",
+      "chapter": "Ch.3 入侵路徑與 AI 攻擊解析",
+      "type": "ai_video",
+      "seed": 1014,
+      "narration_en": "AI agents probe flaws and pivot across networks at machine speed.",
+      "subtitles_zh": [
+        "AI 代理不需等人工操作，",
+        "能以機器速度探測漏洞並橫向滲透。"
+      ],
+      "image_prompt": "Silhouette of a lone cybersecurity defender before a massive dark panoramic wall display where dozens of bright red abstract network nodes branch rapidly, dramatic contrast",
+      "video_prompt": "Slow push-in behind a lone cybersecurity defender facing a massive panoramic wall display as dozens of glowing red abstract network nodes rapidly branch and ignite at machine speed"
+    },
+    {
+      "id": "S15",
+      "chapter": "Ch.4 為何與全體員工有關",
+      "type": "ai_video",
+      "seed": 1015,
+      "narration_en": "Think patching tools and protecting keys is only IT's job? Think again.",
+      "subtitles_zh": [
+        "以為更新工具或管金鑰只是 IT 的事？",
+        "其實與每位員工息息相關。"
+      ],
+      "image_prompt": "Diverse Taiwanese employees from marketing, finance, and operations collaborating warmly around laptops in a sunlit modern open office with indoor plants and warm wood",
+      "video_prompt": "Smooth camera pan across diverse office employees collaborating warmly around laptops in a sunlit modern Taipei workspace, natural gestures and authentic daylight"
+    },
+    {
+      "id": "S16",
+      "chapter": "Ch.4 為何與全體員工有關",
+      "type": "ai_video",
+      "seed": 1016,
+      "narration_en": "Unpatched internal tools and unapproved shadow IT both open quiet back doors.",
+      "subtitles_zh": [
+        "未及時更新的內部工具與影子 IT，",
+        "都會為攻擊者敞開隱密後門。"
+      ],
+      "image_prompt": "Office worker typing hurriedly on a laptop at a busy desk launching an outdated web utility, faint amber warning fissure light reflecting subtly beside the screen",
+      "video_prompt": "Slow side-angle shot of an employee typing rapidly on a laptop at a busy office desk, a faint amber warning reflection pulsing along the screen edge as daylight subtly cools"
+    },
+    {
+      "id": "S17",
+      "chapter": "Ch.4 為何與全體員工有關",
+      "type": "ai_video",
+      "seed": 1017,
+      "narration_en": "Paste keys into code or chats, and one breach unlocks everything.",
+      "subtitles_zh": [
+        "把金鑰貼進程式碼或聊天室，",
+        "單一破口就會讓核心系統全數失守。"
+      ],
+      "image_prompt": "Close-up over-the-shoulder view of hands hovering above a silver laptop keyboard, abstract glowing key icon reflected softly in blurred screen with amber caution halo",
+      "video_prompt": "Slow close-up of hands pausing above a laptop keyboard as a soft glowing amber caution ring ripples gently across the out-of-focus screen reflection"
+    },
+    {
+      "id": "S18",
+      "chapter": "Ch.4 為何與全體員工有關",
+      "type": "ai_video",
+      "seed": 1018,
+      "narration_en": "When customers report strange scams, frontline staff are our earliest radar.",
+      "subtitles_zh": [
+        "當顧客回報異常詐騙時，",
+        "第一線同仁就是公司最早的預警雷達。"
+      ],
+      "image_prompt": "Attentive Taiwanese customer support specialist with sleek headset at a bright modern desk noticing an unusual alert pattern on her monitor and reaching decisively for a phone",
+      "video_prompt": "Smooth medium shot of an attentive customer service specialist with a headset noticing an unusual pattern on her monitor, expression sharpening as she picks up the desk phone to escalate"
+    },
+    {
+      "id": "S19",
+      "chapter": "Ch.5 全員四道資安防線",
+      "type": "ai_video",
+      "seed": 1019,
+      "narration_en": "Rule one: register and patch every tool through IT review first.",
+      "subtitles_zh": [
+        "防線一：工具必登記、必更新，",
+        "部署前務必通過 IT 資安審查。"
+      ],
+      "image_prompt": "Minimalist modern desk where an employee clicks a mouse beside a sleek monitor showing a glowing emerald shield icon over clean geometric app tiles, optimistic daylight",
+      "video_prompt": "Smooth dolly-in on a clean workspace as an employee clicks a mouse and a luminous emerald green shield icon pulses smoothly into place on the monitor, calm daylight"
+    },
+    {
+      "id": "S20",
+      "chapter": "Ch.5 全員四道資安防線",
+      "type": "ai_video",
+      "seed": 1020,
+      "narration_en": "Rule two: keep secrets in approved vaults with least-privilege access.",
+      "subtitles_zh": [
+        "防線二：帳密金鑰絕不進程式碼或聊天室，",
+        "一律用密鑰管理服務並落實最小權限。"
+      ],
+      "image_prompt": "Crystal-clear digital security vault sealing a glowing silver key inside concentric cyan and emerald verification rings, dark sapphire studio backdrop, refined 3D aesthetic",
+      "video_prompt": "Smooth cinematic shot of a glowing silver key floating inside a translucent hexagonal vault as concentric cyan and emerald security rings rotate and lock smoothly around it"
+    },
+    {
+      "id": "S21",
+      "chapter": "Ch.5 全員四道資安防線",
+      "type": "ai_video",
+      "seed": 1021,
+      "narration_en": "Rule three: report suspicious logins, anomalies, or customer scams immediately.",
+      "subtitles_zh": [
+        "防線三：發現可疑登入、系統異狀",
+        "或顧客詐騙通報，務必零延遲回報。"
+      ],
+      "image_prompt": "Office employee calmly tapping a glowing teal alert shield icon on a tablet while a bright cyan fiber-optic pulse glides across a glass wall toward a responsive security desk",
+      "video_prompt": "Dynamic smooth shot of an office employee calmly tapping a glowing teal shield icon on a tablet, sending a crisp luminous cyan signal wave gliding across the modern glass workspace"
+    },
+    {
+      "id": "S22",
+      "chapter": "Ch.5 全員四道資安防線",
+      "type": "ai_video",
+      "seed": 1022,
+      "narration_en": "Rule four: watch for secondary scams—always verify through official channels.",
+      "subtitles_zh": [
+        "防線四：警覺外洩後的二次詐騙，",
+        "收到訂單異常通知務必循官方查證。"
+      ],
+      "image_prompt": "Composed young professional in a sunlit living room holding a smartphone, pausing thoughtfully instead of tapping a glowing red alert bubble, calm confident posture",
+      "video_prompt": "Slow close-up of a calm young professional holding a smartphone in warm daylight, pausing carefully, swiping away a glowing red alert bubble, nodding with quiet confidence"
+    },
+    {
+      "id": "S23",
+      "chapter": "Ch.5 全員四道資安防線",
+      "type": "infographic_card",
+      "narration_en": "Four daily habits—managed tools, protected keys, rapid reporting, and scam vigilance—break AI attack chains early.",
+      "subtitles_zh": [
+        "落實納管更新、保護金鑰、通報與防詐，",
+        "就能在源頭切斷 AI 自動化攻擊鏈。"
+      ],
+      "card": {
+        "layout": "checklist",
+        "badge": "全員必守的四道資安防線",
+        "headline": "切斷 AI 自動化攻擊鏈的四個日常習慣",
+        "items": [
+          { "num": "01", "title": "工具必登記、必更新", "desc": "已納管工具須定期修補，同時拒絕未經 IT 審查的影子 IT" },
+          { "num": "02", "title": "金鑰帳密絕不進程式碼／聊天室", "desc": "嚴禁明文存放於 GitLab、Wiki 或通訊軟體，落實密鑰管理與最小權限" },
+          { "num": "03", "title": "異常與客訴零延遲通報", "desc": "發現可疑登入、系統異狀或顧客詐騙通報，第一時間回報縮短潛伏期" },
+          { "num": "04", "title": "警覺個資外洩後的二次詐騙", "desc": "訂單與聯絡資料易被冒用行騙，對內對外皆循官方管道查證" }
+        ],
+        "accent_color": "#10B981"
+      }
+    },
+    {
+      "id": "S24",
+      "chapter": "Ch.6 結語與隨堂檢核",
+      "type": "ai_video",
+      "seed": 1024,
+      "narration_en": "Against AI-speed attacks, a shared security culture is our strongest shield.",
+      "subtitles_zh": [
+        "面對 AI 高速攻擊時代，",
+        "全員共築的資安文化就是最強盾牌。"
+      ],
+      "image_prompt": "Golden sunrise aerial view over modern glass office towers in Taipei with soft translucent sapphire light ribbons weaving across the skyline symbolizing digital trust",
+      "video_prompt": "Sweeping slow aerial sunrise shot gliding over Taipei's modern glass business district, golden morning sunlight illuminating skyscrapers as translucent sapphire light trails weave peacefully"
+    },
+    {
+      "id": "S25",
+      "chapter": "Ch.6 結語與隨堂檢核",
+      "type": "infographic_card",
+      "narration_en": "Complete the three-question quiz below, and report anything unusual to our security team right away.",
+      "subtitles_zh": [
+        "請完成下方 3 題隨堂檢核，",
+        "發現任何異狀，請立即通報資安窗口！"
+      ],
+      "card": {
+        "layout": "closing",
+        "badge": "課程完成｜下一步行動",
+        "headline": "請完成課後 3 題資安隨堂檢核",
+        "subheadline": "發現可疑登入、系統異狀或客戶詐騙通報，請立即聯繫資安團隊",
+        "contact": "資安通報窗口（請替換為貴公司資訊）：security@company.example ｜ 分機 #xxxx ｜ 內部通報表單",
+        "accent_color": "#38BDF8",
+        "footer": "Security Awareness Training｜EP01 91APP 案例解析"
+      }
+    }
+  ]
+}
