@@ -72,4 +72,4 @@
 | 鏡頭 | 類型 | 英文旁白（Narration） | 繁體中文字幕（Subtitles） | 視覺畫面說明 |
 | :--- | :--- | :--- | :--- | :--- |
 | **S24** | `ai_video` | Against AI-speed attacks, a shared security culture is our strongest shield. | 面對 AI 高速攻擊時代，<br>全員共築的資安文化就是最強盾牌。 | 台北都會晨曦空拍，金色朝陽與柔和藍光絲帶掠過現代玻璃帷幕大樓。 |
-| **S25** | `infographic_card` | Complete the three-question quiz below, and report anything unusual to our security team right away. | 請完成下方 3 題隨堂檢核，<br>發現任何異狀，請立即通報資安窗口！ | 結尾行動呼籲（CTA）圖卡：3 題隨堂檢核提示與具體資安通報窗口（信箱／分機／表單佔位欄）。 |
+| **S25** | `infographic_card` | Complete the three-question quiz below, and report anything unusual to our security team right away. | 請完成下方 3 題隨堂檢核，<br>發現任何異狀，請立即通報資安窗口！ | 結尾行動呼籲（CTA）圖卡：3 題隨堂檢核提示與資安通報信箱（`security@wtmec.com`）。 |
