@@ -22,8 +22,8 @@
     "edge_voice": "en-US-AndrewNeural",
     "edge_rate": "+0%"
   },
-  "style_anchor": "Cinematic corporate documentary, photorealistic Taipei tech aesthetic, deep navy and teal grading with amber-crimson accents, anamorphic depth of field, smooth stabilized camera",
-  "negative_prompt": "text, words, letters, numbers, watermark, subtitles, logo, UI text, blurry, low quality, distorted faces, deformed hands, static frame, jitter, flickering, overexposed, cartoon, anime",
+  "style_anchor": "Cinematic corporate documentary, photorealistic Taipei tech aesthetic, navy-teal grading, amber-crimson accents, tack-sharp focus, natural skin texture",
+  "negative_prompt": "text, words, letters, numbers, watermark, subtitles, logo, UI text, blurry, soft focus, out of focus face, blurred details, low quality, worst quality, JPEG compression residue, distorted faces, asymmetric eyes, crossed eyes, uneven eyes, poorly drawn faces, deformed features, deformed hands, extra fingers, waxy plastic skin, uncanny valley, static frame, jitter, flickering, overexposed, cartoon, anime",
   "shots": [
     {
       "id": "S01",
@@ -36,11 +36,11 @@
       ],
       "card": {
         "layout": "title",
-        "badge": "資安意識訓練｜真實案例解析 EP01",
-        "headline": "一個未更新的內部工具，最多 480 萬人可能受影響",
-        "subheadline": "從 91APP AI 自主滲透事件看全員資安防線",
+        "badge": "SECURITY AWARENESS | REAL CASE STUDY EP01",
+        "headline": "One Unpatched Tool, Up to 4.8M Consumers at Risk",
+        "subheadline": "Lessons from the 91APP AI-Driven Supply Chain Breach",
         "accent_color": "#38BDF8",
-        "footer": "2026 年 10 月真實案例｜全體員工必修"
+        "footer": "October 2026 Real-World Incident  |  Mandatory for All Employees"
       }
     },
     {
@@ -53,8 +53,8 @@
         "入侵隔天起，陸續有品牌客戶通報",
         "消費者收到冒名詐騙訊息。"
       ],
-      "image_prompt": "A young Taiwanese shopper sitting in a Taipei cafe at dusk looking concerned at a glowing smartphone, warm amber alert light on face, rain-kissed street bokeh outside",
-      "video_prompt": "Slow dolly-in close-up of a young Taiwanese shopper in a Taipei cafe at dusk looking worried at a glowing smartphone, subtle amber-red light on face, city bokeh outside, natural subtle movement"
+      "image_prompt": "Medium close-up portrait of a young Taiwanese woman in a Taipei cafe at dusk looking concerned at a smartphone, symmetrical face, sharp expressive eyes, warm amber screen glow, 85mm f/2.0",
+      "video_prompt": "Slow subtle dolly-in medium close-up of the young Taiwanese woman in a Taipei cafe at dusk looking concerned at her glowing smartphone, sharp stable symmetrical facial features, natural subtle blinking and gentle worried micro-expression, soft warm amber light on face, rain-kissed city bokeh outside"
     },
     {
       "id": "S03",
@@ -80,15 +80,24 @@
       ],
       "card": {
         "layout": "metrics",
-        "badge": "事件最大可能影響範圍（2026/10/29 公布，不代表全員均外洩）",
-        "headline": "Commerce Cloud 短期訂單資料庫遭入侵",
+        "badge": "MAX POTENTIAL SCOPE (DISCLOSED 2026/10/29 — NOT ALL EXPOSED)",
+        "headline": "Commerce Cloud Short-Term Order DB Compromised",
         "metrics": [
-          { "value": "1,329", "label": "最大可能波及品牌數" },
-          { "value": "最多 480 萬", "label": "最大可能受影響消費者（4,798,255 人）" },
-          { "value": "18 個月", "label": "涵蓋期間：2025/04/04 – 2026/10/14" }
+          {
+            "value": "1,329",
+            "label": "Max Potentially Affected Brands"
+          },
+          {
+            "value": "Up to 4.8M",
+            "label": "Max Potential Consumers (4,798,255)"
+          },
+          {
+            "value": "18 Months",
+            "label": "Window: 2025/04/04 – 2026/10/14"
+          }
         ],
-        "note_risk": "潛在風險資料：姓名、電話、配送地址、Email、訂單紀錄",
-        "note_ok": "未受影響：該資料庫不含密碼、信用卡與支付資料（Payments / Marketing Cloud 未波及）",
+        "note_risk": "Potential Risk Data: Name, Phone, Shipping Address, Email, Order Records",
+        "note_ok": "Not Affected: Passwords, Credit Cards & Payment Data (Payments / Marketing Cloud Safe)",
         "accent_color": "#F59E0B"
       }
     },
@@ -103,14 +112,34 @@
       ],
       "card": {
         "layout": "timeline",
-        "badge": "2026 年 10 月事件關鍵時間軸",
-        "headline": "從入侵到阻斷歷時 11 天，調查與揭露延續近一個月",
+        "badge": "OCTOBER 2026 INCIDENT KEY TIMELINE",
+        "headline": "11 Days to Contain; Investigation Spanned Nearly a Month",
         "events": [
-          { "date": "10/03", "title": "訂單資料庫遭入侵", "desc": "上午 11 時 Commerce Cloud 訂單資料庫遭未授權存取" },
-          { "date": "10/04", "title": "首次接獲詐騙通報", "desc": "品牌陸續通報顧客收到詐騙，初期排查聚焦外部節點" },
-          { "date": "10/14", "title": "確認內網破口並阻斷", "desc": "外部團隊進駐確認內部入侵，91APP 當晚完成阻斷" },
-          { "date": "10/22", "title": "18 天調查報告", "desc": "公布階段性鑑識發現與資安強化措施" },
-          { "date": "10/29", "title": "25 天報告與影響範圍", "desc": "公布最大可能影響 1,329 品牌、約 480 萬消費者" }
+          {
+            "date": "10/03",
+            "title": "Order DB Breached",
+            "desc": "Unauthorized access to Commerce Cloud order DB at 11:00 AM"
+          },
+          {
+            "date": "10/04",
+            "title": "First Scam Reports",
+            "desc": "Brands reported customer scam texts; early checks focused externally"
+          },
+          {
+            "date": "10/14",
+            "title": "Breach Blocked",
+            "desc": "External forensics confirmed internal breach; 91APP blocked access"
+          },
+          {
+            "date": "10/22",
+            "title": "18-Day Report",
+            "desc": "Released interim forensic findings & security hardening steps"
+          },
+          {
+            "date": "10/29",
+            "title": "25-Day Full Scope",
+            "desc": "Disclosed max potential scope: 1,329 brands, ~4.8M consumers"
+          }
         ],
         "accent_color": "#EF4444"
       }
@@ -125,8 +154,8 @@
         "前期調查方向誤判延誤了偵測，",
         "直到外部團隊進駐確認後由 91APP 阻斷。"
       ],
-      "image_prompt": "Cybersecurity analysts working intently in a dark modern operations center at night, curved screens glowing with abstract blue and red network graphs, moody over-the-shoulder shot",
-      "video_prompt": "Slow pan across cybersecurity analysts working intently at night in a dark glass operations center, curved screens glowing with abstract blue and red network graphs, focused typing motion"
+      "image_prompt": "Over-the-shoulder shot behind two cybersecurity analysts in a dark modern SOC at night, sharp focus on typing hands and curved monitors glowing with abstract blue-red network graphs",
+      "video_prompt": "Slow stabilized lateral glide behind cybersecurity analysts in a dark glass operations center at night, over-the-shoulder framing focused on hands typing intently and curved screens displaying shifting abstract blue and red network graphs, calm cinematic motion"
     },
     {
       "id": "S07",
@@ -138,8 +167,8 @@
         "91APP 於 10/22 公布 18 天調查報告，",
         "10/29 進一步公開最大可能影響範圍。"
       ],
-      "image_prompt": "Crisis response executives around a glass table in a sunlit modern Taipei conference room reviewing briefings and glowing tablet charts, serious focused expressions, shallow focus",
-      "video_prompt": "Gentle camera glide across a serious leadership team around a glass conference table reviewing incident briefings and glowing abstract charts on tablets, natural daylight through windows"
+      "image_prompt": "Over-the-shoulder shot behind crisis executives around a glass table in a sunlit Taipei boardroom, sharp focus on gesturing hands over printed briefings and glowing abstract tablet charts",
+      "video_prompt": "Gentle stabilized camera glide over the shoulder across a glass conference table in a sunlit modern Taipei boardroom, crisp focus on executives' hands reviewing printed incident briefings and tapping glowing abstract timeline charts on tablets, natural daylight streaming through floor-to-ceiling glass"
     },
     {
       "id": "S08",
@@ -165,14 +194,26 @@
       ],
       "card": {
         "layout": "attack_chain",
-        "badge": "入侵路徑與 AI 滲透拆解",
-        "headline": "三步串聯破口 ＋ AI 自主滲透工具 ARTEX",
+        "badge": "INTRUSION PATH & AI PENETRATION ANALYSIS",
+        "headline": "3-Step Breach Chain + Autonomous AI Pentest Tool ARTEX",
         "steps": [
-          { "step": "STEP 1", "title": "未修補工具 Appsmith", "desc": "內部效率工具未及時修補漏洞，成為內網突破口" },
-          { "step": "STEP 2", "title": "橫向移動至 GitLab", "desc": "自內部程式碼管理平台取得資料庫存取金鑰" },
-          { "step": "STEP 3", "title": "存取訂單資料庫", "desc": "憑藉合法金鑰進入 Commerce Cloud 訂單資料庫" }
+          {
+            "step": "STEP 1",
+            "title": "Unpatched Appsmith",
+            "desc": "An unpatched internal productivity tool opened the initial intranet entry"
+          },
+          {
+            "step": "STEP 2",
+            "title": "Pivot to GitLab",
+            "desc": "Lateral movement to internal GitLab exposed valid DB access keys"
+          },
+          {
+            "step": "STEP 3",
+            "title": "Order DB Access",
+            "desc": "Used valid credentials to enter the Commerce Cloud order database"
+          }
         ],
-        "callout": "系統內發現 AI 自主滲透工具 ARTEX 痕跡：自動探測、串聯漏洞與橫向移動",
+        "callout": "Traces of ARTEX (autonomous AI pentest tool) found: auto-probing, chaining flaws & lateral movement",
         "accent_color": "#EF4444"
       }
     },
@@ -251,8 +292,8 @@
         "以為更新工具或管金鑰只是 IT 的事？",
         "其實與每位員工息息相關。"
       ],
-      "image_prompt": "Diverse Taiwanese employees from marketing, finance, and operations collaborating warmly around laptops in a sunlit modern open office with indoor plants and warm wood",
-      "video_prompt": "Smooth camera pan across diverse office employees collaborating warmly around laptops in a sunlit modern Taipei workspace, natural gestures and authentic daylight"
+      "image_prompt": "Elevated over-the-shoulder view across a sunlit modern Taipei office table, sharp focus on laptops, notebooks, coffee cups, and colleagues' gesturing hands collaborating warmly, indoor plants",
+      "video_prompt": "Smooth gentle camera glide over the shoulders of collaborating colleagues around laptops in a sunlit modern Taipei open workspace, crisp focus on natural hand gestures, laptops, and warm wood desk surfaces bathed in authentic morning daylight"
     },
     {
       "id": "S16",
@@ -264,8 +305,8 @@
         "未及時更新的內部工具與影子 IT，",
         "都會為攻擊者敞開隱密後門。"
       ],
-      "image_prompt": "Office worker typing hurriedly on a laptop at a busy desk launching an outdated web utility, faint amber warning fissure light reflecting subtly beside the screen",
-      "video_prompt": "Slow side-angle shot of an employee typing rapidly on a laptop at a busy office desk, a faint amber warning reflection pulsing along the screen edge as daylight subtly cools"
+      "image_prompt": "Tight side-angle close-up of an employee's hands typing rapidly on a silver laptop keyboard at a busy desk, faint amber warning light reflecting along the dark bezel",
+      "video_prompt": "Slow tight side-angle tracking shot focused on an employee's hands typing rapidly on a silver laptop keyboard at a busy desk as a faint amber warning light pulses softly along the screen edge and desk reflection, ambient daylight subtly cooling"
     },
     {
       "id": "S17",
@@ -290,8 +331,8 @@
         "當顧客回報異常詐騙時，",
         "第一線同仁就是公司最早的預警雷達。"
       ],
-      "image_prompt": "Attentive Taiwanese customer support specialist with sleek headset at a bright modern desk noticing an unusual alert pattern on her monitor and reaching decisively for a phone",
-      "video_prompt": "Smooth medium shot of an attentive customer service specialist with a headset noticing an unusual pattern on her monitor, expression sharpening as she picks up the desk phone to escalate"
+      "image_prompt": "Medium close-up portrait of an attentive Taiwanese female support specialist wearing a sleek headset at a bright Taipei desk, symmetrical face, sharp natural eyes looking at monitor, 85mm f/2.0",
+      "video_prompt": "Smooth subtle medium close-up of the attentive Taiwanese customer support specialist with a sleek headset at her bright modern desk, sharp stable facial features and natural blinking as her expression becomes focused and decisive, calmly reaching one hand to lift the desk phone to escalate"
     },
     {
       "id": "S19",
@@ -329,8 +370,8 @@
         "防線三：發現可疑登入、系統異狀",
         "或顧客詐騙通報，務必零延遲回報。"
       ],
-      "image_prompt": "Office employee calmly tapping a glowing teal alert shield icon on a tablet while a bright cyan fiber-optic pulse glides across a glass wall toward a responsive security desk",
-      "video_prompt": "Dynamic smooth shot of an office employee calmly tapping a glowing teal shield icon on a tablet, sending a crisp luminous cyan signal wave gliding across the modern glass workspace"
+      "image_prompt": "Tight over-the-shoulder close-up of an employee's hand tapping a glowing teal shield icon on a sleek tablet, bright cyan light pulse gliding across a modern glass workspace wall",
+      "video_prompt": "Smooth over-the-shoulder close-up of an employee's hand calmly tapping a glowing teal shield icon on a tablet, sending a crisp luminous cyan fiber-optic light wave gliding across the modern glass wall in the background"
     },
     {
       "id": "S22",
@@ -342,8 +383,8 @@
         "防線四：警覺外洩後的二次詐騙，",
         "收到訂單異常通知務必循官方查證。"
       ],
-      "image_prompt": "Composed young professional in a sunlit living room holding a smartphone, pausing thoughtfully instead of tapping a glowing red alert bubble, calm confident posture",
-      "video_prompt": "Slow close-up of a calm young professional holding a smartphone in warm daylight, pausing carefully, swiping away a glowing red alert bubble, nodding with quiet confidence"
+      "image_prompt": "Medium close-up portrait of a composed young Taiwanese man in a sunlit living room holding a smartphone, symmetrical face, sharp calm eyes, warm natural daylight, 85mm lens",
+      "video_prompt": "Slow subtle medium close-up of the composed young Taiwanese man in warm sunlit daylight holding his smartphone, sharp stable symmetrical facial features, natural blinking and a quiet confident nod as he calmly swipes away a suspicious notification"
     },
     {
       "id": "S23",
@@ -356,13 +397,29 @@
       ],
       "card": {
         "layout": "checklist",
-        "badge": "全員必守的四道資安防線",
-        "headline": "切斷 AI 自動化攻擊鏈的四個日常習慣",
+        "badge": "FOUR ESSENTIAL DEFENSES FOR EVERY EMPLOYEE",
+        "headline": "Four Daily Habits to Break AI-Driven Attack Chains",
         "items": [
-          { "num": "01", "title": "工具必登記、必更新", "desc": "已納管工具須定期修補，同時拒絕未經 IT 審查的影子 IT" },
-          { "num": "02", "title": "金鑰帳密絕不進程式碼／聊天室", "desc": "嚴禁明文存放於 GitLab、Wiki 或通訊軟體，落實密鑰管理與最小權限" },
-          { "num": "03", "title": "異常與客訴零延遲通報", "desc": "發現可疑登入、系統異狀或顧客詐騙通報，第一時間回報縮短潛伏期" },
-          { "num": "04", "title": "警覺個資外洩後的二次詐騙", "desc": "訂單與聯絡資料易被冒用行騙，對內對外皆循官方管道查證" }
+          {
+            "num": "01",
+            "title": "Register & Patch Tools",
+            "desc": "Keep approved tools patched; never deploy unreviewed shadow IT"
+          },
+          {
+            "num": "02",
+            "title": "Protect Secrets & Keys",
+            "desc": "Never paste credentials in code, GitLab, wikis, or chats; use vaults"
+          },
+          {
+            "num": "03",
+            "title": "Report Without Delay",
+            "desc": "Escalate suspicious logins, anomalies, or customer scams immediately"
+          },
+          {
+            "num": "04",
+            "title": "Spot Secondary Scams",
+            "desc": "Leaked order info fuels phishing; always verify via official channels"
+          }
         ],
         "accent_color": "#10B981"
       }
@@ -391,12 +448,12 @@
       ],
       "card": {
         "layout": "closing",
-        "badge": "課程完成｜下一步行動",
-        "headline": "請完成課後 3 題資安隨堂檢核",
-        "subheadline": "發現可疑登入、系統異狀或客戶詐騙通報，請立即聯繫資安團隊",
-        "contact": "資安通報窗口：security@wtmec.com",
+        "badge": "COURSE COMPLETE | NEXT STEPS",
+        "headline": "Complete the 3-Question Security Check Below",
+        "subheadline": "Report any suspicious logins, anomalies, or customer scams to Security immediately",
+        "contact": "Security Contact: security@wtmec.com",
         "accent_color": "#38BDF8",
-        "footer": "Security Awareness Training｜EP01 91APP 案例解析"
+        "footer": "Security Awareness Training  |  EP01 91APP Supply Chain Case Study"
       }
     }
   ]

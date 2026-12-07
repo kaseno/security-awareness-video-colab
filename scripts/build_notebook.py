@@ -54,6 +54,8 @@ import os
 import subprocess
 import sys
 
+os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
+
 # 注意：此 Cell 刻意放在 import torch / diffusers 之前，以確保版本升級乾淨生效。
 # 1. 安裝繁體中文字型與 FFmpeg（kokoro-onnx >= 0.4 已內建 espeakng-loader，無須額外 apt 安裝 espeak-ng）
 subprocess.run(["apt-get", "-qq", "update"], check=True)
@@ -81,6 +83,18 @@ PINNED_PKGS = [
 diffusers_already_loaded = "diffusers" in sys.modules
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PINNED_PKGS], check=True)
 
+# 3. 安裝 Keyframe 人臉修復依賴（GFPGAN v1.4，不阻斷主流程）
+res_gf = subprocess.run(
+    [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "gfpgan", "basicsr", "facexlib"],
+    check=False,
+)
+subprocess.run(
+    [sys.executable, "-m", "pip", "install", "-q", "opencv-python-headless", "filterpy", "numba", "addict", "yapf", "lmdb"],
+    check=False,
+)
+if res_gf.returncode != 0:
+    print("[WARN] GFPGAN 安裝未完成，Stage 3 將自動略過人臉修復並使用原 Keyframe。")
+
 from packaging.version import Version
 import diffusers
 
@@ -92,10 +106,10 @@ if Version(diffusers.__version__) < MIN_DIFFUSERS_VER:
             "請點選 Colab 上方選單『執行階段 → 重新啟動工作階段』後，從 Cell 2 繼續執行（Drive 檔案會保留）。"
         )
     raise RuntimeError(
-        f"diffusers 版本為 {diffusers.__version__}，需 >= 0.35.0 才支援 Wan2.2-TI2V-5B（expand_timesteps 與 Wan2.2 VAE）。"
+        f"diffusers 版本為 {diffusers.__version__}，需 >= 0.35.0 才支援 Wan2.2（I2V-A14B 與 TI2V-5B）。"
     )
 
-print(f"環境依賴就緒！diffusers={diffusers.__version__}（支援 Wan2.2-TI2V-5B >= 0.35.0）")
+print(f"環境依賴就緒！diffusers={diffusers.__version__}（支援 Wan2.2 >= 0.35.0）")
 """
 
 CELL_03_CONFIG = r"""
@@ -118,10 +132,11 @@ NUM_INFERENCE_STEPS = 40  #@param {type:"slider", min:20, max:50, step:5}
 GUIDANCE_SCALE = 5.0  #@param {type:"number"}
 
 # === 模型與語音設定 ===
-WAN_MODEL_ID = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"  #@param ["Wan-AI/Wan2.2-TI2V-5B-Diffusers"]
+WAN_MODEL_ID = "Wan-AI/Wan2.2-I2V-A14B-Diffusers"  #@param ["Wan-AI/Wan2.2-I2V-A14B-Diffusers", "Wan-AI/Wan2.2-TI2V-5B-Diffusers"]
 # 企業供應鏈安全建議：可將 revision 鎖定為特定 Hugging Face commit SHA，避免上游權重變動
 WAN_MODEL_REVISION = "main"  #@param {type:"string"}
-KEYFRAME_MODEL = "sdxl_ungated"  #@param ["sdxl_ungated", "flux_schnell_hf_token"]
+KEYFRAME_MODEL = "realvisxl_v5"  #@param ["realvisxl_v5", "sdxl_ungated", "flux_schnell_hf_token"]
+FACE_RESTORE = True  #@param {type:"boolean"}
 TTS_ENGINE = "kokoro_onnx"  #@param ["kokoro_onnx", "edge_tts"]
 KOKORO_VOICE = "auto (use storyboard)"  #@param ["auto (use storyboard)", "am_michael", "af_bella", "af_sarah", "am_adam", "bf_emma"]
 EDGE_VOICE = "auto (use storyboard)"  #@param ["auto (use storyboard)", "en-US-AndrewNeural", "en-US-AriaNeural", "en-US-GuyNeural", "en-GB-SoniaNeural"]
@@ -132,6 +147,7 @@ DRIVE_BASE_DIR = "/content/drive/MyDrive/security_training_videos"  #@param {typ
 SKIP_EXISTING = True  #@param {type:"boolean"}
 AUTO_DISCONNECT_ON_FINISH = True  #@param {type:"boolean"}
 TEST_MAX_SHOTS = 0  #@param {type:"integer"}  # 0 = 全部鏡頭；建議首次設為 3 實測單鏡耗時與 CU
+ONLY_SHOTS = ""  #@param {type:"string"}  # 留空 = 全部；可填逗號分隔鏡頭 ID（例如 "S02,S07,S18"）做局部重跑
 
 # 檢查 GPU 狀態（先於 MODE_TAG 判定，支援 RESOLUTION_PRESET="auto" 自動依 GPU 選擇最佳解析度）
 if torch.cuda.is_available():
@@ -164,8 +180,10 @@ if USE_GOOGLE_DRIVE:
 else:
     WORK_ROOT = Path("/content/work") / EPISODE_ID
 
-# 依 RUN_MODE + EFFECTIVE_RESOLUTION 隔離片段目錄（徹底防止草稿被誤當正式版！）
-MODE_TAG = RUN_MODE if RUN_MODE == "draft_preview" else f"{RUN_MODE}_{EFFECTIVE_RESOLUTION}"
+# 依 RUN_MODE + 模型版本 + EFFECTIVE_RESOLUTION 隔離片段目錄（徹底防止草稿或不同模型版本混用！）
+IS_WAN_A14B = "A14B" in WAN_MODEL_ID.upper()
+MODEL_SHORT_TAG = "a14b" if IS_WAN_A14B else "5b"
+MODE_TAG = RUN_MODE if RUN_MODE == "draft_preview" else f"{RUN_MODE}_{MODEL_SHORT_TAG}_{EFFECTIVE_RESOLUTION}"
 
 REPO_DIR = Path("/content/repo")
 AUDIO_DIR = WORK_ROOT / "audio"
@@ -349,7 +367,14 @@ if STORYBOARD_PATH is None:
 
 STORYBOARD = json.loads(STORYBOARD_PATH.read_text(encoding="utf-8"))
 SHOTS = STORYBOARD["shots"]
-if TEST_MAX_SHOTS and TEST_MAX_SHOTS > 0:
+_only_list = [s.strip() for s in ONLY_SHOTS.split(",") if s.strip()]
+if _only_list:
+    _wanted = set(_only_list)
+    SHOTS = [s for s in SHOTS if s["id"] in _wanted]
+    if not SHOTS:
+        raise ValueError(f"ONLY_SHOTS={ONLY_SHOTS!r} 找不到任何對應鏡頭！")
+    print(f"[INFO] 指定鏡頭模式啟用：僅處理 {[s['id'] for s in SHOTS]}（共 {len(SHOTS)} 鏡）")
+elif TEST_MAX_SHOTS and TEST_MAX_SHOTS > 0:
     print(f"[INFO] 測試模式啟用：僅處理前 {TEST_MAX_SHOTS} 個鏡頭（用於實測單鏡耗時與即時 CU 費率）")
     SHOTS = SHOTS[:TEST_MAX_SHOTS]
 
@@ -876,11 +901,15 @@ print("Stage 2 資訊圖卡渲染完成！")
 """
 
 CELL_07_KEYFRAMES = r"""
-#@title 6. Stage 3：生成視覺 Keyframes（draft_preview 與 production_i2v 模式）
+#@title 6. Stage 3：生成視覺 Keyframes（RealVisXL V5.0 / SDXL / FLUX ＋ GFPGAN v1.4 五官精修）
 import gc
 import os
+import sys
+import urllib.request
 import torch
 from PIL import Image, ImageOps
+
+GFPGAN_MODEL_URL = "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth"
 
 if RUN_MODE in ("draft_preview", "production_i2v"):
     def kf_digest_for(shot: dict) -> str:
@@ -890,6 +919,7 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
             "negative_prompt": NEGATIVE_PROMPT,
             "seed": int(shot.get("seed", 42)),
             "model": KEYFRAME_MODEL,
+            "face_restore": bool(FACE_RESTORE),
             "w": OUT_W,
             "h": OUT_H,
         })
@@ -906,7 +936,7 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
     ]
 
     if pending_kf:
-        print(f"準備生成 {len(pending_kf)} 張 Keyframe（模型選項：{KEYFRAME_MODEL}）...")
+        print(f"準備生成 {len(pending_kf)} 張 Keyframe（模型：{KEYFRAME_MODEL}｜GFPGAN={FACE_RESTORE}）...")
         if KEYFRAME_MODEL == "flux_schnell_hf_token":
             try:
                 from google.colab import userdata
@@ -914,7 +944,7 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
             except Exception:
                 hf_token = os.environ.get("HF_TOKEN")
             if not hf_token:
-                raise RuntimeError("選擇 flux_schnell_hf_token 需於 Colab Secrets 設定 HF_TOKEN（並於 Hugging Face 同意 FLUX.1-schnell 條款），或改用 sdxl_ungated。")
+                raise RuntimeError("選擇 flux_schnell_hf_token 需於 Colab Secrets 設定 HF_TOKEN（並於 Hugging Face 同意 FLUX.1-schnell 條款），或改用 realvisxl_v5。")
             from diffusers import FluxPipeline
             kf_pipe = FluxPipeline.from_pretrained(
                 "black-forest-labs/FLUX.1-schnell",
@@ -923,6 +953,25 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
             )
             kf_pipe.enable_model_cpu_offload()
             is_flux = True
+            kf_steps, kf_guidance = 4, 0.0
+        elif KEYFRAME_MODEL == "realvisxl_v5":
+            from diffusers import DPMSolverMultistepScheduler, StableDiffusionXLPipeline
+            kf_pipe = StableDiffusionXLPipeline.from_pretrained(
+                "SG161222/RealVisXL_V5.0",
+                torch_dtype=torch.float16,
+                variant="fp16",
+                use_safetensors=True,
+            )
+            kf_pipe.scheduler = DPMSolverMultistepScheduler.from_config(
+                kf_pipe.scheduler.config,
+                use_karras_sigmas=True,
+            )
+            if VRAM_GB >= 20:
+                kf_pipe.to("cuda")
+            else:
+                kf_pipe.enable_model_cpu_offload()
+            is_flux = False
+            kf_steps, kf_guidance = 30, 5.0
         else:
             from diffusers import StableDiffusionXLPipeline
             kf_pipe = StableDiffusionXLPipeline.from_pretrained(
@@ -936,6 +985,34 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
             else:
                 kf_pipe.enable_model_cpu_offload()
             is_flux = False
+            kf_steps, kf_guidance = 28, 6.5
+
+        face_restorer = None
+        if FACE_RESTORE:
+            try:
+                import torchvision.transforms.functional as _tvf
+                sys.modules.setdefault("torchvision.transforms.functional_tensor", _tvf)
+                import cv2
+                import numpy as np
+                from gfpgan import GFPGANer
+
+                gfpgan_weights = CACHE_DIR / "GFPGANv1.4.pth"
+                if not gfpgan_weights.exists() or gfpgan_weights.stat().st_size < 10_000_000:
+                    tmp_w = CACHE_DIR / "GFPGANv1.4.pth.tmp"
+                    print("下載 GFPGANv1.4.pth 人臉修復權重...")
+                    urllib.request.urlretrieve(GFPGAN_MODEL_URL, tmp_w)
+                    os.replace(tmp_w, gfpgan_weights)
+                face_restorer = GFPGANer(
+                    model_path=str(gfpgan_weights),
+                    upscale=1,
+                    arch="clean",
+                    channel_multiplier=2,
+                    bg_upsampler=None,
+                )
+                print("GFPGAN v1.4 人臉精修器初始化完成！")
+            except Exception as exc:
+                print(f"[WARN] GFPGAN 初始化失敗（{exc}），將保留原 Keyframe 繼續執行。")
+                face_restorer = None
 
         for shot in pending_kf:
             sid = shot["id"]
@@ -961,18 +1038,36 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
                     negative_prompt=NEGATIVE_PROMPT,
                     width=1344,
                     height=768,
-                    num_inference_steps=28,
-                    guidance_scale=6.5,
+                    num_inference_steps=kf_steps,
+                    guidance_scale=kf_guidance,
                     generator=gen,
                 ).images[0]
                 # 等比例置中裁切至 1280×720（避免非等比拉伸變形）
                 img = ImageOps.fit(raw_img, (OUT_W, OUT_H), method=Image.Resampling.LANCZOS)
+
+            if face_restorer is not None:
+                try:
+                    img_bgr = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
+                    _, restored_faces, restored_bgr = face_restorer.enhance(
+                        img_bgr,
+                        has_aligned=False,
+                        only_center_face=False,
+                        paste_back=True,
+                        weight=0.55,
+                    )
+                    if restored_bgr is not None and restored_faces:
+                        img = Image.fromarray(cv2.cvtColor(restored_bgr, cv2.COLOR_BGR2RGB))
+                        print(f"  [{sid}] GFPGAN 已修復 {len(restored_faces)} 張人臉五官！")
+                except Exception as exc:
+                    print(f"  [WARN] [{sid}] GFPGAN 修復略過：{exc}")
 
             img.save(str(tmp_png), format="PNG")
             os.replace(tmp_png, out_png)
             mark_cache_valid(f"kf:{sid}", kf_digest_for(shot))
             print(f"  [{sid}] Keyframe 完成 -> {out_png.name}")
 
+        if face_restorer is not None:
+            del face_restorer
         del kf_pipe
         gc.collect()
         torch.cuda.empty_cache()
@@ -1000,8 +1095,9 @@ else:
 """
 
 CELL_08_AI_VIDEO = r"""
-#@title 7. Stage 4：AI 動態短片生成（Wan2.2-TI2V-5B-Diffusers I2V / T2V）
+#@title 7. Stage 4：AI 動態短片生成（Wan2.2-I2V-A14B / Wan2.2-TI2V-5B）
 import gc
+import inspect
 import math
 import os
 import subprocess
@@ -1012,7 +1108,7 @@ from diffusers import AutoencoderKLWan, WanImageToVideoPipeline, WanPipeline
 from diffusers.utils import export_to_video
 
 def snap_num_frames_wan(target_seconds: float, fps: int = 24, min_frames: int = 49, max_frames: int = 121) -> int:
-    # Wan VAE 時間壓縮倍率為 4，num_frames 必須符合 4k + 1（如 49, 73, 97, 121）
+    # Wan VAE 時間壓縮倍率為 4，num_frames 必須符合 4k + 1（如 49, 73, 81, 97, 121）
     raw = int(math.ceil(target_seconds * fps))
     snapped = ((max(1, raw - 1) + 3) // 4) * 4 + 1
     return max(min_frames, min(max_frames, snapped))
@@ -1103,20 +1199,27 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
                 WAN_MODEL_ID, vae=vae, revision=WAN_MODEL_REVISION, torch_dtype=torch.bfloat16
             )
 
-        # 所有 GPU 皆啟用 VAE Tiling（保護 fp32 720p/121f decode 不 OOM）；僅 >= 70GB VRAM（如 A100 80GB）才關閉 CPU offload
         if hasattr(wan_pipe.vae, "enable_tiling"):
             wan_pipe.vae.enable_tiling()
-        if VRAM_GB >= 70:
+        if hasattr(wan_pipe.vae, "enable_slicing"):
+            wan_pipe.vae.enable_slicing()
+        if (not IS_WAN_A14B) and VRAM_GB >= 70:
             wan_pipe.to("cuda")
             print("偵測到 >=70GB VRAM（如 A100 80GB），已啟用全 GPU 駐留加速 + VAE Tiling。")
         else:
             wan_pipe.enable_model_cpu_offload()
-            print(f"GPU VRAM={VRAM_GB:.1f}GB (<70GB)，已啟用 enable_model_cpu_offload() + VAE Tiling 確保穩定不 OOM。")
+            print(f"GPU VRAM={VRAM_GB:.1f}GB｜模型={'A14B MoE' if IS_WAN_A14B else '5B'}，已啟用 enable_model_cpu_offload() + VAE Tiling。")
+
+        wan_native_fps = 16 if IS_WAN_A14B else FPS
+        wan_max_frames = 81 if IS_WAN_A14B else 121
+        pipe_call_params = set(inspect.signature(wan_pipe.__call__).parameters.keys())
+        effective_guidance = 3.5 if (IS_WAN_A14B and abs(float(GUIDANCE_SCALE) - 5.0) < 1e-6) else float(GUIDANCE_SCALE)
+        print(f"Wan 原生幀率：{wan_native_fps} fps（max_frames={wan_max_frames}）｜guidance_scale={effective_guidance}")
 
         mod_value = wan_pipe.vae_scale_factor_spatial * wan_pipe.transformer.config.patch_size[1]
         if EFFECTIVE_RESOLUTION == "720p_native":
             gen_w = (1280 // mod_value) * mod_value
-            gen_h = (704 // mod_value) * mod_value
+            gen_h = (720 // mod_value) * mod_value if IS_WAN_A14B else (704 // mod_value) * mod_value
         else:
             gen_w = (832 // mod_value) * mod_value
             gen_h = (480 // mod_value) * mod_value
@@ -1128,10 +1231,10 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
             out_mp4 = AI_CLIP_DIR / f"{sid}.mp4"
             target_frames = AUDIO_MANIFEST[sid]["video_frames"]
             target_dur = AUDIO_MANIFEST[sid]["video_duration"]
-            n_frames = snap_num_frames_wan(target_dur, fps=FPS, min_frames=49, max_frames=121)
+            n_frames = snap_num_frames_wan(target_dur, fps=wan_native_fps, min_frames=49, max_frames=wan_max_frames)
 
             t_shot = time.time()
-            print(f"[{idx}/{len(pending_ai)}] 生成 {sid}（target={target_dur:.2f}s / {target_frames}f, wan_frames={n_frames}）...")
+            print(f"[{idx}/{len(pending_ai)}] 生成 {sid}（target={target_dur:.2f}s / {target_frames}f, wan={n_frames}f@{wan_native_fps}fps）...")
 
             raw_key = f"raw:{MODE_TAG}:{sid}"
             raw_digest = content_hash({
@@ -1142,10 +1245,11 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
                 "negative_prompt": NEGATIVE_PROMPT,
                 "seed": int(shot.get("seed", 42)),
                 "n_frames": n_frames,
+                "wan_fps": wan_native_fps,
                 "gen_w": gen_w,
                 "gen_h": gen_h,
                 "steps": int(NUM_INFERENCE_STEPS),
-                "guidance": float(GUIDANCE_SCALE),
+                "guidance": effective_guidance,
                 "kf": CACHE_MANIFEST.get(f"kf:{sid}", "") if RUN_MODE == "production_i2v" else "",
             })
             if not is_cache_hit(raw_key, raw_digest, raw_mp4, min_duration=1.0):
@@ -1158,10 +1262,12 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
                     height=gen_h,
                     width=gen_w,
                     num_frames=n_frames,
-                    guidance_scale=float(GUIDANCE_SCALE),
+                    guidance_scale=effective_guidance,
                     num_inference_steps=int(NUM_INFERENCE_STEPS),
                     generator=gen,
                 )
+                if IS_WAN_A14B and "guidance_scale_2" in pipe_call_params:
+                    kwargs["guidance_scale_2"] = effective_guidance
                 if RUN_MODE == "production_i2v":
                     kf_path = KEYFRAME_DIR / f"{sid}.png"
                     if not kf_path.exists():
@@ -1169,9 +1275,18 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
                     # 等比例置中裁切至 gen_w×gen_h，不拉伸變形
                     kwargs["image"] = ImageOps.fit(Image.open(kf_path).convert("RGB"), (gen_w, gen_h), method=Image.Resampling.LANCZOS)
 
-                frames = wan_pipe(**kwargs).frames[0]
+                try:
+                    frames = wan_pipe(**kwargs).frames[0]
+                except torch.cuda.OutOfMemoryError:
+                    print("    [WARN] 偵測到 CUDA OOM，自動切換 sequential_cpu_offload 並重試本鏡頭...")
+                    gc.collect()
+                    torch.cuda.empty_cache()
+                    wan_pipe.enable_sequential_cpu_offload()
+                    kwargs["generator"] = torch.Generator(device="cuda").manual_seed(int(shot.get("seed", 42)))
+                    frames = wan_pipe(**kwargs).frames[0]
+
                 tmp_raw = raw_mp4.with_name(raw_mp4.stem + ".tmp.mp4")
-                export_to_video(frames, str(tmp_raw), fps=FPS)
+                export_to_video(frames, str(tmp_raw), fps=wan_native_fps)
                 atomic_commit_media(tmp_raw, raw_mp4, min_duration=1.0)
                 mark_cache_valid(raw_key, raw_digest)
                 torch.cuda.empty_cache()
