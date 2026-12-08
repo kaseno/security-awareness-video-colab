@@ -14,7 +14,7 @@
 | 鏡頭 | 類型 | 英文旁白（Narration） | 繁體中文字幕（Subtitles） | 視覺畫面說明 |
 | :--- | :--- | :--- | :--- | :--- |
 | **S01** | `infographic_card` | In October 2026, a single unpatched internal tool sparked a major Taiwanese e-commerce data breach. | 2026 年 10 月，一個未修補的內部工具，<br>引發台灣一起重大電商個資外洩事件。 | 開場英文主標題圖卡（深藍資安科技風格，`One Unpatched Tool, Up to 4.8M Consumers at Risk`）。 |
-| **S02** | `ai_video` | Starting the very next day, brands began reporting suspicious customer scam texts. | 入侵隔天起，陸續有品牌客戶通報<br>消費者收到冒名詐騙訊息。 | 台灣咖啡廳黃昏平視 3/4 中景（50mm）：年輕女性自然抬手看手機，暖琥珀警示光映在臉側。 |
+| **S02** | `ai_video` | Starting the very next day, brands began reporting suspicious customer scam texts. | 入侵隔天起，陸續有品牌客戶通報<br>消費者收到冒名詐騙訊息。 | 台灣咖啡廳黃昏平視 3/4 中景（50mm）：年輕女性帶自然眼神光閱讀手機後警覺微抬眼，暖琥珀光映在臉側。 |
 | **S03** | `ai_video` | The target was 91APP, a retail cloud powering over a thousand brands. | 受害者是台灣電商雲端商 91APP，<br>背後支撐著超過上千家線上品牌。 | 現代科技感雲端機房走道，原本穩定的藍光機櫃遠端閃過微弱紅光。 |
 | **S04** | `infographic_card` | Maximum potential impact reached 1,329 brands and up to 4.8 million consumers—though passwords and credit cards were not in that database. | 最大可能波及 1,329 品牌、約 480 萬人；<br>該資料庫不含密碼與信用卡資料。 | 影響規模英文資訊卡：`1,329`、`Up to 4.8M (4,798,255)`、`18 Months (2025/04/04–2026/10/14)` 與風險／未受影響欄位對照。 |
 
@@ -51,7 +51,7 @@
 | **S15** | `ai_video` | Think patching tools and protecting keys is only IT's job? Think again. | 以為更新工具或管金鑰只是 IT 的事？<br>其實與每位員工息息相關。 | 陽光灑落的現代台北辦公室俯角過肩鏡頭：聚焦筆電、筆記本與同仁協作手勢。 |
 | **S16** | `ai_video` | Unpatched internal tools and unapproved shadow IT both open quiet back doors. | 未及時更新的內部工具與影子 IT，<br>都會為攻擊者敞開隱密後門。 | 忙碌辦公桌側面特寫：聚焦雙手急促敲擊銀色筆電鍵盤，螢幕邊緣映出微弱琥珀警訊光。 |
 | **S17** | `ai_video` | Paste keys into code or chats, and one breach unlocks everything. | 把金鑰貼進程式碼或聊天室，<br>單一破口就會讓核心系統全數失守。 | 雙手停頓在筆電鍵盤上方，螢幕失焦倒影浮現柔和琥珀提醒光環。 |
-| **S18** | `ai_video` | When customers report strange scams, frontline staff are our earliest radar. | 當顧客回報異常詐騙時，<br>第一線同仁就是公司最早的預警雷達。 | 客服專員平視 3/4 中景（50mm）：配戴耳麥平視前方螢幕，察覺異狀後冷靜伸手拿起話筒通報。 |
+| **S18** | `ai_video` | When customers report strange scams, frontline staff are our earliest radar. | 當顧客回報異常詐騙時，<br>第一線同仁就是公司最早的預警雷達。 | 商務休閒客服專員平視 3/4 中景（50mm）：配戴耳麥、眼神專注有神掃視前方螢幕，察覺異狀後迅速拿起話筒通報。 |
 
 ---
 
@@ -62,7 +62,7 @@
 | **S19** | `ai_video` | Rule one: register and patch every tool through IT review first. | 防線一：工具必登記、必更新，<br>部署前務必通過 IT 資安審查。 | 整潔辦公桌前員工輕點滑鼠，螢幕上出現翡翠綠盾牌驗證光效。 |
 | **S20** | `ai_video` | Rule two: keep secrets in approved vaults with least-privilege access. | 防線二：帳密金鑰絕不進程式碼或聊天室，<br>一律用密鑰管理服務並落實最小權限。 | 發光銀色數位金鑰安穩封存於立體加密保險庫，外圍環繞青綠驗證光環。 |
 | **S21** | `ai_video` | Rule three: report suspicious logins, anomalies, or customer scams immediately. | 防線三：發現可疑登入、系統異狀<br>或顧客詐騙通報，務必零延遲回報。 | 過肩手部特寫：員工點擊平板上的青藍色盾牌通報鈕，清亮訊號光波傳過玻璃牆面。 |
-| **S22** | `ai_video` | Rule four: watch for secondary scams—always verify through official channels. | 防線四：警覺外洩後的二次詐騙，<br>收到訂單異常通知務必循官方查證。 | 溫暖日光平視 3/4 中景（50mm）：年輕男子自然平視手機螢幕，冷靜滑掉可疑通知並從容點頭。 |
+| **S22** | `ai_video` | Rule four: watch for secondary scams—always verify through official channels. | 防線四：警覺外洩後的二次詐騙，<br>收到訂單異常通知務必循官方查證。 | 溫暖窗光平視 3/4 半身中景（50mm）：年輕男子眼神清亮帶自信微笑，點除可疑詐騙通知並果斷點頭。 |
 | **S23** | `infographic_card` | Four daily habits—managed tools, protected keys, rapid reporting, and scam vigilance—break AI attack chains early. | 落實納管更新、保護金鑰、通報與防詐，<br>就能在源頭切斷 AI 自動化攻擊鏈。 | 全員四道防線英文總結圖卡（2×2 卡片條列四大日常習慣）。 |
 
 ---
