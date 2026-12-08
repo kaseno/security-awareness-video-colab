@@ -23,7 +23,7 @@
     "edge_rate": "+0%"
   },
   "style_anchor": "Cinematic corporate documentary, photorealistic Taipei tech aesthetic, navy-teal grading, amber-crimson accents, tack-sharp focus, natural skin texture",
-  "negative_prompt": "text, watermark, subtitles, logo, blurry, low quality, worst quality, distorted face, dead eyes, vacant stare, dull eyes, oversized eyes, heavy eyelids, closed eyes, asymmetric eyes, deformed hands, extra fingers, waxy skin, cartoon, anime",
+  "negative_prompt": "text, watermark, subtitles, logo, blurry, low quality, worst quality, distorted face, looking at camera, dead eyes, vacant stare, unblinking stare, oversized eyes, drooping eyelids, asymmetric eyes, deformed hands, extra fingers, waxy skin, cartoon, anime",
   "shots": [
     {
       "id": "S01",
@@ -53,8 +53,8 @@
         "入侵隔天起，陸續有品牌客戶通報",
         "消費者收到冒名詐騙訊息。"
       ],
-      "image_prompt": "Eye-level medium shot of a young Taiwanese woman in a Taipei cafe at dusk holding her phone up in three-quarter view, alert expressive eyes with bright warm catchlights, slight furrowed brow, 50mm",
-      "video_prompt": "Slow subtle dolly-in eye-level medium shot of the young Taiwanese woman in a Taipei cafe at dusk in three-quarter view, expressive eyes with bright warm catchlights reading her phone then glancing up thoughtfully with alert concern, natural micro-expressions and subtle head turn, rain-kissed bokeh"
+      "image_prompt": "Side three-quarter medium shot of a young Taiwanese woman in a Taipei cafe at dusk holding her glowing phone up in front of her, eyes focused directly on the phone screen, warm catchlights, slight concern, 50mm",
+      "video_prompt": "Slow subtle dolly-in side three-quarter medium shot of the young Taiwanese woman in a Taipei cafe at dusk, eyes fixed directly on her smartphone screen with natural normal blinking while reading with mild concern and gently scrolling her thumb, warm amber screen glow and cafe bokeh"
     },
     {
       "id": "S03",
@@ -331,8 +331,8 @@
         "當顧客回報異常詐騙時，",
         "第一線同仁就是公司最早的預警雷達。"
       ],
-      "image_prompt": "Eye-level three-quarter medium shot of a Taiwanese female support specialist in smart casual blazer with sleek headset at a sunlit Taipei desk, bright focused eyes with crisp catchlights looking at monitor, 50mm",
-      "video_prompt": "Smooth eye-level three-quarter medium shot of the Taiwanese female support specialist in a bright Taipei office, vivid focused eyes with crisp catchlights scanning her eye-level monitor with attentive urgency, leaning slightly forward as she types briskly on her keyboard to escalate the alert"
+      "image_prompt": "Side three-quarter medium shot of a smiling Taiwanese female customer support specialist in teal blazer with sleek headset facing a large eye-level monitor directly ahead, warm friendly smile, eyes focused squarely on the screen, 50mm",
+      "video_prompt": "Smooth side three-quarter medium shot of the smiling Taiwanese female customer support specialist wearing a sleek headset, warm friendly professional smile as she speaks gently, eyes focused squarely on the center of her computer monitor directly ahead with natural relaxed blinking while typing lightly"
     },
     {
       "id": "S19",
@@ -383,8 +383,8 @@
         "防線四：警覺外洩後的二次詐騙，",
         "收到訂單異常通知務必循官方查證。"
       ],
-      "image_prompt": "Eye-level waist-up medium shot of a young Taiwanese man by a sunlit window in three-quarter view holding his phone up, bright alert eyes with natural window catchlights, subtle confident smile, 50mm",
-      "video_prompt": "Smooth eye-level waist-up medium shot of the young Taiwanese man by a sunlit window holding his smartphone in three-quarter view, lively alert eyes with bright window catchlights shifting warmly as he gives a slight confident smile and decisive nod while tapping away a suspicious alert"
+      "image_prompt": "Side three-quarter medium shot of a young Taiwanese man in a sunlit Taipei room holding his phone up in front of him, eyes looking directly at the smartphone screen, warm window catchlights, calm confident smile, 50mm",
+      "video_prompt": "Smooth side three-quarter medium shot of the young Taiwanese man in warm sunlit daylight holding his smartphone directly in front of him, eyes focused squarely on the phone screen with natural normal blinking, calm confident smile and slight nod as his thumb taps to dismiss a suspicious alert"
     },
     {
       "id": "S23",
