@@ -2,7 +2,7 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kaseno/security-awareness-video-colab/blob/main/colab/security_video_workflow.ipynb)
 
-本專案提供一套**可重複使用、資料驅動（Data-Driven）**的企業資安意識訓練影片產製工作流，專為 **Google Colab（200 CU）** 設計，整合開源高寫實關鍵幀（`RealVisXL V5.0` + `GFPGAN v1.4` 五官精修，全權重 SHA256 校驗）、原生 24fps 動態影片生成（預設 `Wan2.2-TI2V-5B-Diffusers`，並保留 `Wan2.2-I2V-A14B-Diffusers` 單鏡精修選項）、英語專業旁白（`Kokoro-82M` SHA256 驗證 / `Edge-TTS`）、程式化英文資訊圖卡、零漂移 FFmpeg 繁體中文字幕合成，以及**確認 Drive 掛載完成後自動釋放 GPU（`runtime.unassign()`）**。
+本專案提供一套**可重複使用、資料驅動（Data-Driven）**的企業資安意識訓練影片產製工作流，專為 **Google Colab（200 CU）** 設計，整合開源高寫實關鍵幀（`RealVisXL V5.0`，另提供選用 `GFPGAN v1.4` 五官修復並全權重 SHA256 校驗）、原生 24fps 動態影片生成（預設 `Wan2.2-TI2V-5B-Diffusers`，並保留 `Wan2.2-I2V-A14B-Diffusers` 單鏡精修選項）、英語專業旁白（`Kokoro-82M` SHA256 驗證 / `Edge-TTS`）、程式化英文資訊圖卡、零漂移 FFmpeg 繁體中文字幕合成，以及**確認 Drive 掛載完成後自動釋放 GPU（`runtime.unassign()`）**。
 
 ---
 
@@ -17,7 +17,7 @@
 │   └── workflow_architecture.md           # 系統架構、GPU 選型、2026 CU 預算表與排錯指南
 ├── episodes/
 │   └── ep01_91app_supply_chain_ai_attack/
-│       ├── outline.md                     # EP01 影片大綱、事實查核摘要與 3 題課後測驗
+│       ├── outline.md                     # EP01 影片大綱與事實查核摘要
 │       ├── script_bilingual.md            # EP01 完整英中對照逐字稿與分鏡節奏表
 │       └── storyboard.json                # EP01 機器可讀分鏡表（驅動 Colab Notebook）
 └── scripts/
@@ -57,5 +57,5 @@ python3 scripts/validate_storyboard.py episodes/ep01_91app_supply_chain_ai_attac
 
 ## 文件索引
 - 系統架構與 200 CU 預算規劃：[docs/workflow_architecture.md](docs/workflow_architecture.md)
-- EP01 影片大綱與隨堂測驗：[episodes/ep01_91app_supply_chain_ai_attack/outline.md](episodes/ep01_91app_supply_chain_ai_attack/outline.md)
+- EP01 影片大綱與事實查核：[episodes/ep01_91app_supply_chain_ai_attack/outline.md](episodes/ep01_91app_supply_chain_ai_attack/outline.md)
 - EP01 英中逐字稿：[episodes/ep01_91app_supply_chain_ai_attack/script_bilingual.md](episodes/ep01_91app_supply_chain_ai_attack/script_bilingual.md)

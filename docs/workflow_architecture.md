@@ -10,7 +10,7 @@ flowchart LR
     B --> C["validate_storyboard.py\n(時長、字幕寬度、CLIP Token 與 CU 檢查)"]
     C --> D["Stage 1: 英語旁白 TTS\n(Kokoro-82M SHA256 / Edge-TTS)"]
     D --> E["Stage 2: 高解析度英文資訊圖卡\n(Pillow + 1280×720 動態淡入淡出)"]
-    D --> F["Stage 3: 視覺 Keyframe + 五官精修\n(RealVisXL V5.0 / SDXL / FLUX + GFPGAN v1.4)"]
+    D --> F["Stage 3: 視覺 Keyframe 生成\n(RealVisXL V5.0 / SDXL / FLUX；選用 GFPGAN v1.4)"]
     F --> G["Stage 4: AI 動態短片\n(預設 Wan2.2-TI2V-5B 24fps；選用 A14B)"]
     E --> H["Stage 5: 無損主音軌串接\n+ 視訊零漂移封裝 + 繁中字幕"]
     G --> H
@@ -19,7 +19,7 @@ flowchart LR
 
 ### 核心工程保護機制
 1. **黃金預設組合（畫質 × 時間 × 200 CU 平衡）**：
-   - Stage 3 預設採 `SG161222/RealVisXL_V5.0`（Karras DPM++ 30 steps）搭配 `GFPGAN v1.4` 五官精修做出高寫實首幀；
+   - Stage 3 預設採 `SG161222/RealVisXL_V5.0`（Karras DPM++ 30 steps）原生高寫實首幀，保留選用 `GFPGAN v1.4`（`FACE_RESTORE=False` 預設關閉，避免亞洲人臉雙眼與上眼瞼過度放大）；
    - Stage 4 預設採 **`Wan-AI/Wan2.2-TI2V-5B-Diffusers`**（單一 5B 模型、原生 **24 fps**、原生 720P），兼顧人像穩定度、流暢度與 1.6～2.3 小時內完片；若需對少數關鍵人像做單鏡精修，可於下拉選單改選 `Wan-AI/Wan2.2-I2V-A14B-Diffusers`（需 ≥ 80GB 系統 RAM，16fps 經 FFmpeg MCI 動態補幀轉 24fps）搭配 `ONLY_SHOTS` 局部強化。
 2. **模式與模型隔離 ＋ 安全局部測試**：草稿（`draft_preview`）、5B（`production_i2v_5b_*`）與 A14B（`production_i2v_a14b_*`）分存於獨立目錄 `clips/<MODE_TAG>/`；局部測試（`ONLY_SHOTS` / `TEST_MAX_SHOTS`）輸出自動加上 `_subset` 後綴且不覆蓋 `audio_manifest.json`，並**自動略過釋放 GPU** 以保留已下載模型快取。
 3. **硬體防呆與 OOM 脫離重試**：Cell 2 檢查系統 RAM（A14B 低於 80GB 系統 RAM 即阻斷避免 L4 53GB OOM-kill）與 `production_t2v` 模型相容性；Stage 4 若發生 CUDA OOM，先跳出 `except` 區塊釋放 traceback tensor，再優先降解析度至 480P（若已為 480P 則先 `remove_all_hooks()` 再切換 `enable_sequential_cpu_offload()`）重試。

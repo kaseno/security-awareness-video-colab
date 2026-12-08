@@ -23,7 +23,7 @@
     "edge_rate": "+0%"
   },
   "style_anchor": "Cinematic corporate documentary, photorealistic Taipei tech aesthetic, navy-teal grading, amber-crimson accents, tack-sharp focus, natural skin texture",
-  "negative_prompt": "text, words, letters, watermark, subtitles, logo, blurry, out of focus, low quality, worst quality, distorted face, asymmetric eyes, crossed eyes, deformed hands, extra fingers, waxy skin, static frame, jitter, flickering, overexposed, cartoon, anime",
+  "negative_prompt": "text, words, letters, watermark, subtitles, logo, blurry, out of focus, low quality, worst quality, distorted face, oversized eyes, heavy eyelids, closed eyes, asymmetric eyes, deformed hands, extra fingers, waxy skin, jitter, overexposed, cartoon, anime",
   "shots": [
     {
       "id": "S01",
@@ -53,8 +53,8 @@
         "入侵隔天起，陸續有品牌客戶通報",
         "消費者收到冒名詐騙訊息。"
       ],
-      "image_prompt": "Medium close-up portrait of a young Taiwanese woman in a Taipei cafe at dusk looking concerned at a smartphone, symmetrical face, sharp eyes, amber screen glow, 85mm",
-      "video_prompt": "Slow subtle dolly-in medium close-up of the young Taiwanese woman in a Taipei cafe at dusk looking concerned at her glowing smartphone, sharp stable symmetrical facial features, natural subtle blinking and gentle worried micro-expression, soft warm amber light on face, rain-kissed city bokeh outside"
+      "image_prompt": "Eye-level medium shot of a young Taiwanese woman in a Taipei cafe at dusk holding her phone up in three-quarter view, open eyes gazing ahead at screen, warm amber glow, 50mm",
+      "video_prompt": "Slow subtle dolly-in eye-level medium shot of the young Taiwanese woman in a Taipei cafe at dusk holding her smartphone comfortably in three-quarter profile, calm natural facial proportions, gentle subtle head tilt as warm amber screen light reflects softly, rain-kissed city bokeh outside"
     },
     {
       "id": "S03",
@@ -331,8 +331,8 @@
         "當顧客回報異常詐騙時，",
         "第一線同仁就是公司最早的預警雷達。"
       ],
-      "image_prompt": "Medium close-up portrait of a Taiwanese female support specialist wearing a headset at a bright Taipei desk, symmetrical face, sharp eyes looking at monitor, 85mm",
-      "video_prompt": "Smooth subtle medium close-up of the attentive Taiwanese customer support specialist with a sleek headset at her bright modern desk, sharp stable facial features and natural blinking as her expression becomes focused and decisive, calmly reaching one hand to lift the desk phone to escalate"
+      "image_prompt": "Eye-level three-quarter medium shot of a Taiwanese female support specialist with a sleek headset at a bright Taipei desk, looking ahead at an eye-level monitor, reaching for desk phone, 50mm",
+      "video_prompt": "Smooth subtle eye-level medium shot of the Taiwanese customer support specialist with a sleek headset looking horizontally toward her eye-level monitor in three-quarter view, natural candid facial proportions, calmly lifting the desk phone with one hand to escalate"
     },
     {
       "id": "S19",
@@ -383,8 +383,8 @@
         "防線四：警覺外洩後的二次詐騙，",
         "收到訂單異常通知務必循官方查證。"
       ],
-      "image_prompt": "Medium close-up portrait of a composed young Taiwanese man in a sunlit living room holding a smartphone, symmetrical face, sharp calm eyes, warm natural daylight, 85mm lens",
-      "video_prompt": "Slow subtle medium close-up of the composed young Taiwanese man in warm sunlit daylight holding his smartphone, sharp stable symmetrical facial features, natural blinking and a quiet confident nod as he calmly swipes away a suspicious notification"
+      "image_prompt": "Eye-level medium shot of a composed young Taiwanese man in a sunlit living room holding his phone up in three-quarter view, natural East Asian features, calm open gaze, 50mm",
+      "video_prompt": "Slow subtle eye-level medium shot of the composed young Taiwanese man in warm sunlit daylight holding his smartphone comfortably at chest height in three-quarter profile, natural stable facial proportions, calmly swiping away a suspicious notification with a quiet confident nod"
     },
     {
       "id": "S23",
@@ -426,7 +426,7 @@
     },
     {
       "id": "S24",
-      "chapter": "Ch.6 結語與隨堂檢核",
+      "chapter": "Ch.6 結語與行動呼籲",
       "type": "ai_video",
       "seed": 1024,
       "narration_en": "Against AI-speed attacks, a shared security culture is our strongest shield.",
@@ -439,19 +439,19 @@
     },
     {
       "id": "S25",
-      "chapter": "Ch.6 結語與隨堂檢核",
+      "chapter": "Ch.6 結語與行動呼籲",
       "type": "infographic_card",
-      "narration_en": "Complete the three-question quiz below, and report anything unusual to our security team right away.",
+      "narration_en": "Stay vigilant every day, and report anything unusual to our Information Security Team right away.",
       "subtitles_zh": [
-        "請完成下方 3 題隨堂檢核，",
-        "發現任何異狀，請立即通報資安窗口！"
+        "在日常工作中保持警覺，",
+        "發現任何異狀，請立即通報資訊安全團隊！"
       ],
       "card": {
         "layout": "closing",
-        "badge": "COURSE COMPLETE | NEXT STEPS",
-        "headline": "Complete the 3-Question Security Check Below",
-        "subheadline": "Report any suspicious logins, anomalies, or customer scams to Security immediately",
-        "contact": "Security Contact: security@wtmec.com",
+        "badge": "COURSE COMPLETE | STAY VIGILANT",
+        "headline": "Security Starts With Every Employee",
+        "subheadline": "Report any suspicious logins, anomalies, or customer scams immediately",
+        "contact": "Security Contact: Information Security Team",
         "accent_color": "#38BDF8",
         "footer": "Security Awareness Training  |  EP01 91APP Case Study"
       }
