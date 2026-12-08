@@ -23,7 +23,7 @@
     "edge_rate": "+0%"
   },
   "style_anchor": "Cinematic corporate documentary, photorealistic Taipei tech aesthetic, navy-teal grading, amber-crimson accents, tack-sharp focus, natural skin texture",
-  "negative_prompt": "text, words, letters, numbers, watermark, subtitles, logo, UI text, blurry, soft focus, out of focus face, blurred details, low quality, worst quality, JPEG compression residue, distorted faces, asymmetric eyes, crossed eyes, uneven eyes, poorly drawn faces, deformed features, deformed hands, extra fingers, waxy plastic skin, uncanny valley, static frame, jitter, flickering, overexposed, cartoon, anime",
+  "negative_prompt": "text, words, letters, watermark, subtitles, logo, blurry, out of focus, low quality, worst quality, distorted face, asymmetric eyes, crossed eyes, deformed hands, extra fingers, waxy skin, static frame, jitter, flickering, overexposed, cartoon, anime",
   "shots": [
     {
       "id": "S01",
@@ -38,7 +38,7 @@
         "layout": "title",
         "badge": "SECURITY AWARENESS | REAL CASE STUDY EP01",
         "headline": "One Unpatched Tool, Up to 4.8M Consumers at Risk",
-        "subheadline": "Lessons from the 91APP AI-Driven Supply Chain Breach",
+        "subheadline": "Lessons from the 91APP AI-Driven Breach",
         "accent_color": "#38BDF8",
         "footer": "October 2026 Real-World Incident  |  Mandatory for All Employees"
       }
@@ -53,7 +53,7 @@
         "入侵隔天起，陸續有品牌客戶通報",
         "消費者收到冒名詐騙訊息。"
       ],
-      "image_prompt": "Medium close-up portrait of a young Taiwanese woman in a Taipei cafe at dusk looking concerned at a smartphone, symmetrical face, sharp expressive eyes, warm amber screen glow, 85mm f/2.0",
+      "image_prompt": "Medium close-up portrait of a young Taiwanese woman in a Taipei cafe at dusk looking concerned at a smartphone, symmetrical face, sharp eyes, amber screen glow, 85mm",
       "video_prompt": "Slow subtle dolly-in medium close-up of the young Taiwanese woman in a Taipei cafe at dusk looking concerned at her glowing smartphone, sharp stable symmetrical facial features, natural subtle blinking and gentle worried micro-expression, soft warm amber light on face, rain-kissed city bokeh outside"
     },
     {
@@ -80,7 +80,7 @@
       ],
       "card": {
         "layout": "metrics",
-        "badge": "MAX POTENTIAL SCOPE (DISCLOSED 2026/10/29 — NOT ALL EXPOSED)",
+        "badge": "MAX POTENTIAL SCOPE (2026/10/29 — NOT NECESSARILY ALL EXPOSED)",
         "headline": "Commerce Cloud Short-Term Order DB Compromised",
         "metrics": [
           {
@@ -331,7 +331,7 @@
         "當顧客回報異常詐騙時，",
         "第一線同仁就是公司最早的預警雷達。"
       ],
-      "image_prompt": "Medium close-up portrait of an attentive Taiwanese female support specialist wearing a sleek headset at a bright Taipei desk, symmetrical face, sharp natural eyes looking at monitor, 85mm f/2.0",
+      "image_prompt": "Medium close-up portrait of a Taiwanese female support specialist wearing a headset at a bright Taipei desk, symmetrical face, sharp eyes looking at monitor, 85mm",
       "video_prompt": "Smooth subtle medium close-up of the attentive Taiwanese customer support specialist with a sleek headset at her bright modern desk, sharp stable facial features and natural blinking as her expression becomes focused and decisive, calmly reaching one hand to lift the desk phone to escalate"
     },
     {
@@ -453,7 +453,7 @@
         "subheadline": "Report any suspicious logins, anomalies, or customer scams to Security immediately",
         "contact": "Security Contact: security@wtmec.com",
         "accent_color": "#38BDF8",
-        "footer": "Security Awareness Training  |  EP01 91APP Supply Chain Case Study"
+        "footer": "Security Awareness Training  |  EP01 91APP Case Study"
       }
     }
   ]

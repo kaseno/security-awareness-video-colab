@@ -34,18 +34,17 @@ def code_cell(source: str, cell_view: str | None = None) -> dict[str, Any]:
 CELL_01_INTRO = r"""
 # 資安意識訓練 AI 動態短片自動化產製 Workflow（Google Colab 200 CU 專用版）
 
-本 Notebook 專為 **Google Colab（200 CU 額度）** 設計，將單一 `storyboard.json` 自動轉換為**英語專業旁白＋繁體中文字幕＋AI 生成動態短片＋高解析度資訊圖卡**的企業級資安意識訓練影片。
+本 Notebook 專為 **Google Colab（200 CU 額度）** 設計，將單一 `storyboard.json` 自動轉換為**英語專業旁白＋繁體中文字幕＋AI 生成動態短片＋高解析度英文資訊圖卡**的企業級資安意識訓練影片。
 
-### 推薦執行策略（最省 CU、零踩雷）
-1. **第 0 步｜先跑 3 鏡頭實測校準（`TEST_MAX_SHOTS = 3`）**：確認當前 Colab GPU 即時 CU 費率（可於右上角 RAM/Disk 面板檢視）與單鏡耗時。
-2. **第 1 步｜低耗全片預覽（`RUN_MODE = "draft_preview"`, `TEST_MAX_SHOTS = 0`）**：
-   - 使用 L4（或 T4）生成 Keyframes + 平滑運鏡（Ken Burns），搭配正式英語旁白與繁中字幕；含首次下載約 **16～25 分鐘（約 0.4～0.7 CU）** 即可驗收全片節奏、發音與字幕。
-3. **第 2 步｜正式 AI 動態短片產出（`RUN_MODE = "production_i2v"` 或 `"production_t2v"`）**：
-   - **高性價比方案（建議）**：**Colab L4 (24GB)** + `RESOLUTION_PRESET = "480p_upscale_720p"`（19 段 AI 鏡頭總計約 1.6～2.3 小時，依 2026 參考費率約 **2.4～3.9 CU**）。
-   - **原生 720P 方案**：**Colab A100 (40GB / 80GB)** + `RESOLUTION_PRESET = "720p_native"`（約 1.4～1.9 小時，A100 40GB 約 **7.2～10.4 CU**，A100 80GB 約 **10.2～17.2 CU**）。
-4. **模式隔離與斷線續傳保護**：
-   - 草稿與正式版分存於獨立資料夾（`clips/<RUN_MODE>_<RESOLUTION_PRESET>/`），切換至正式模式時**絕不會誤用草稿片段**。
-   - 所有輸出均採「暫存檔寫入 → `ffprobe` 驗證 → 原子更名（`os.replace`）」，即使 Google Drive 斷線也不會留下壞檔。
+### 黃金預設組合與推薦執行策略
+1. **黃金平衡預設（推薦全片）**：**`RealVisXL V5.0`（+ `GFPGAN v1.4` 五官精修）＋ `Wan2.2-TI2V-5B-Diffusers`（原生 24fps）**。
+   - **L4 (24GB)**：`RESOLUTION_PRESET = "auto"` 自動跑 `480p_upscale_720p`，約 1.6～2.3 小時、預估 **2.4～3.9 CU**。
+   - **A100 (40GB / 80GB)**：`RESOLUTION_PRESET = "auto"` 自動跑原生 `720p_native`，約 1.4～1.9 小時、預估 **7.2～17.2 CU**。
+2. **選用單鏡旗艦精修（`Wan2.2-I2V-A14B-Diffusers`）**：雙 14B MoE 模型需 **A100 80GB（需開 High-RAM）** 或 **G4 96GB（Colab Pro+）** 且系統記憶體 ≥ 80GB（L4 53GB 會提前阻斷避免當機）；建議僅針對 2–3 個重點特寫鏡頭搭配 `ONLY_SHOTS` 精修（16fps 經 FFmpeg MCI 動態補幀轉 24fps）。
+3. **先跑單鏡或 3 鏡校準（`ONLY_SHOTS` / `TEST_MAX_SHOTS`）**：局部測試輸出自動標記 `_subset` 不覆蓋完整成片，且**不會自動釋放 GPU**，保留已下載模型快取。
+4. **模式／模型隔離與安全自動釋放**：
+   - 草稿、5B 與 A14B 分存獨立目錄（`clips/<MODE_TAG>/`），採內容雜湊快取（`cache_manifest.json`）與原子寫入（`.tmp` → `ffprobe` 驗證幀數 → `os.replace`）。
+   - 全片完成且確認 `/proc/mounts` 真實掛載 Google Drive 後，才會呼叫 `drive.flush_and_unmount()` 與 `runtime.unassign()` 釋放 GPU 停止扣 CU。
 """
 
 CELL_02_INSTALL = r"""
@@ -83,17 +82,32 @@ PINNED_PKGS = [
 diffusers_already_loaded = "diffusers" in sys.modules
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", *PINNED_PKGS], check=True)
 
-# 3. 安裝 Keyframe 人臉修復依賴（GFPGAN v1.4，不阻斷主流程）
-res_gf = subprocess.run(
-    [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "gfpgan", "basicsr", "facexlib"],
+# 3. 安裝 Keyframe 人臉修復依賴（GFPGAN v1.4，鎖定 Py3.13 相容 BasicSR commit SHA，不阻斷主流程）
+BASICSR_PY313_REPO = "git+https://github.com/Disty0/BasicSR.git@23c1fb6f5c559ef5ce7ad657f2fa56e41b121754"
+res_gf_core = subprocess.run(
+    [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "gfpgan==1.3.8", "facexlib==0.3.0"],
     check=False,
 )
-subprocess.run(
+res_basicsr = subprocess.run(
+    [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "basicsr==1.4.2"],
+    check=False,
+)
+if res_basicsr.returncode != 0:
+    print("[INFO] PyPI basicsr==1.4.2 不相容現行 Python（常見於 Python 3.13），改裝鎖定 SHA 相容分支...")
+    res_basicsr = subprocess.run(
+        [sys.executable, "-m", "pip", "install", "-q", "--no-deps", BASICSR_PY313_REPO],
+        check=False,
+    )
+res_gf_deps = subprocess.run(
     [sys.executable, "-m", "pip", "install", "-q", "opencv-python-headless", "filterpy", "numba", "addict", "yapf", "lmdb"],
     check=False,
 )
-if res_gf.returncode != 0:
-    print("[WARN] GFPGAN 安裝未完成，Stage 3 將自動略過人臉修復並使用原 Keyframe。")
+if any(r.returncode != 0 for r in (res_gf_core, res_basicsr, res_gf_deps)):
+    print(
+        f"[WARN] GFPGAN 依賴未完全安裝（gfpgan/facexlib={res_gf_core.returncode}, "
+        f"basicsr={res_basicsr.returncode}, extra_deps={res_gf_deps.returncode}），"
+        "Stage 3 將自動略過人臉修復並使用原 Keyframe。"
+    )
 
 from packaging.version import Version
 import diffusers
@@ -129,10 +143,11 @@ EPISODE_ID = "ep01_91app_supply_chain_ai_attack"  #@param {type:"string"}
 RUN_MODE = "production_i2v"  #@param ["draft_preview", "production_t2v", "production_i2v"]
 RESOLUTION_PRESET = "auto"  #@param ["auto", "480p_upscale_720p", "720p_native"]
 NUM_INFERENCE_STEPS = 40  #@param {type:"slider", min:20, max:50, step:5}
-GUIDANCE_SCALE = 5.0  #@param {type:"number"}
+# 0.0 = 自動依模型採用建議值（Wan2.2-5B 用 5.0；Wan2.2-I2V-A14B 用 3.5）；設為正數則嚴格採用該數值
+GUIDANCE_SCALE = 0.0  #@param {type:"number"}
 
 # === 模型與語音設定 ===
-WAN_MODEL_ID = "Wan-AI/Wan2.2-I2V-A14B-Diffusers"  #@param ["Wan-AI/Wan2.2-I2V-A14B-Diffusers", "Wan-AI/Wan2.2-TI2V-5B-Diffusers"]
+WAN_MODEL_ID = "Wan-AI/Wan2.2-TI2V-5B-Diffusers"  #@param ["Wan-AI/Wan2.2-TI2V-5B-Diffusers", "Wan-AI/Wan2.2-I2V-A14B-Diffusers"]
 # 企業供應鏈安全建議：可將 revision 鎖定為特定 Hugging Face commit SHA，避免上游權重變動
 WAN_MODEL_REVISION = "main"  #@param {type:"string"}
 KEYFRAME_MODEL = "realvisxl_v5"  #@param ["realvisxl_v5", "sdxl_ungated", "flux_schnell_hf_token"]
@@ -149,31 +164,78 @@ AUTO_DISCONNECT_ON_FINISH = True  #@param {type:"boolean"}
 TEST_MAX_SHOTS = 0  #@param {type:"integer"}  # 0 = 全部鏡頭；建議首次設為 3 實測單鏡耗時與 CU
 ONLY_SHOTS = ""  #@param {type:"string"}  # 留空 = 全部；可填逗號分隔鏡頭 ID（例如 "S02,S07,S18"）做局部重跑
 
-# 檢查 GPU 狀態（先於 MODE_TAG 判定，支援 RESOLUTION_PRESET="auto" 自動依 GPU 選擇最佳解析度）
+def get_system_ram_gb() -> float:
+    try:
+        with open("/proc/meminfo", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("MemTotal:"):
+                    return int(line.split()[1]) / (1024 ** 2)
+    except Exception:
+        pass
+    try:
+        return (os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES")) / (1024 ** 3)
+    except Exception:
+        return 0.0
+
+def is_drive_actually_mounted() -> bool:
+    try:
+        mounts = Path("/proc/mounts").read_text(encoding="utf-8")
+        return any(
+            len(parts) >= 3 and parts[1] == "/content/drive" and "drive" in parts[2]
+            for line in mounts.splitlines()
+            for parts in [line.split()]
+        )
+    except Exception:
+        return False
+
+SYS_RAM_GB = get_system_ram_gb()
+IS_WAN_A14B = "A14B" in WAN_MODEL_ID.upper()
+
+# 檢查 GPU 與系統 RAM 狀態（先於 MODE_TAG 判定，支援 RESOLUTION_PRESET="auto"）
 if torch.cuda.is_available():
     GPU_NAME = torch.cuda.get_device_name(0)
     VRAM_GB = torch.cuda.get_device_properties(0).total_memory / (1024 ** 3)
-    print(f"GPU 已偵測：{GPU_NAME} ({VRAM_GB:.1f} GB VRAM)")
+    print(f"GPU 已偵測：{GPU_NAME} ({VRAM_GB:.1f} GB VRAM)｜系統記憶體：{SYS_RAM_GB:.1f} GB RAM")
     if RUN_MODE != "draft_preview" and VRAM_GB < 20:
-        print("[WARN] 目前 GPU VRAM 小於 20GB（如 T4 16GB），執行 Wan2.2 5B 可能過慢或 OOM！建議切換至 L4 (24GB) 或 A100，或先跑 draft_preview。")
+        print("[WARN] 目前 GPU VRAM 小於 20GB（如 T4 16GB），執行 Wan2.2 可能過慢或 OOM！建議切換至 L4 (24GB) 或 A100，或先跑 draft_preview。")
 else:
     GPU_NAME = "CPU"
     VRAM_GB = 0.0
-    print("[WARN] 未偵測到 GPU！請至 Colab『執行階段 → 變更執行階段類型』選擇 L4 或 A100 GPU。")
+    print(f"[WARN] 未偵測到 GPU（系統記憶體：{SYS_RAM_GB:.1f} GB）！請至 Colab『執行階段 → 變更執行階段類型』選擇 L4 或 A100 GPU。")
 
-EFFECTIVE_RESOLUTION = (
-    ("720p_native" if VRAM_GB >= 38 else "480p_upscale_720p")
-    if RESOLUTION_PRESET == "auto"
-    else RESOLUTION_PRESET
-)
-print(f"實際解析度模式：{EFFECTIVE_RESOLUTION}（設定值={RESOLUTION_PRESET}）")
+# 模型相容性與系統記憶體防呆（避免錯誤搭配或載入 A14B 時系統 RAM 爆掉被 OOM-kill）
+if RUN_MODE == "production_t2v" and IS_WAN_A14B:
+    raise ValueError(
+        f"所選模型 {WAN_MODEL_ID} 為純圖生影片（I2V）模型，不支援 RUN_MODE='production_t2v'！"
+        "請將 RUN_MODE 改為 'production_i2v'，或將 WAN_MODEL_ID 改選 'Wan-AI/Wan2.2-TI2V-5B-Diffusers'。"
+    )
+if RUN_MODE == "production_i2v" and IS_WAN_A14B and SYS_RAM_GB > 0 and SYS_RAM_GB < 80:
+    raise RuntimeError(
+        f"Wan2.2-I2V-A14B（雙 14B MoE）在 CPU Offload 下約需 69GB 系統 RAM，目前僅偵測到 {SYS_RAM_GB:.1f} GB（例如 L4 53GB），載入將觸發 OOM-kill！"
+        "請改選預設模型 'Wan-AI/Wan2.2-TI2V-5B-Diffusers'，或切換至 A100 80GB（需開 High-RAM）/ G4 96GB。"
+    )
 
-# 掛載 Google Drive（供斷線續傳與成品留存）
+if RESOLUTION_PRESET == "auto":
+    if IS_WAN_A14B:
+        EFFECTIVE_RESOLUTION = "720p_native" if VRAM_GB >= 70 else "480p_upscale_720p"
+    else:
+        EFFECTIVE_RESOLUTION = "720p_native" if VRAM_GB >= 38 else "480p_upscale_720p"
+else:
+    EFFECTIVE_RESOLUTION = RESOLUTION_PRESET
+print(f"影片模型：{WAN_MODEL_ID}｜實際解析度模式：{EFFECTIVE_RESOLUTION}（設定值={RESOLUTION_PRESET}）")
+
+# 掛載 Google Drive（供斷線續傳與成品留存，並嚴格驗證 fuse.drive 真實掛載狀態）
+DRIVE_MOUNTED = False
 if USE_GOOGLE_DRIVE:
     try:
         from google.colab import drive
         drive.mount("/content/drive")
-        WORK_ROOT = Path(DRIVE_BASE_DIR) / EPISODE_ID
+        DRIVE_MOUNTED = is_drive_actually_mounted()
+        if DRIVE_MOUNTED:
+            WORK_ROOT = Path(DRIVE_BASE_DIR) / EPISODE_ID
+        else:
+            print("[WARN] drive.mount() 未建立有效的 /content/drive 掛載點，改用本機 /content/work（完成後將不會自動釋放 GPU 以免檔案遺失）。")
+            WORK_ROOT = Path("/content/work") / EPISODE_ID
     except Exception as exc:
         print(f"[WARN] 無法掛載 Google Drive（可能非 Colab 環境）：{exc}，改用本機 /content/work")
         WORK_ROOT = Path("/content/work") / EPISODE_ID
@@ -181,7 +243,6 @@ else:
     WORK_ROOT = Path("/content/work") / EPISODE_ID
 
 # 依 RUN_MODE + 模型版本 + EFFECTIVE_RESOLUTION 隔離片段目錄（徹底防止草稿或不同模型版本混用！）
-IS_WAN_A14B = "A14B" in WAN_MODEL_ID.upper()
 MODEL_SHORT_TAG = "a14b" if IS_WAN_A14B else "5b"
 MODE_TAG = RUN_MODE if RUN_MODE == "draft_preview" else f"{RUN_MODE}_{MODEL_SHORT_TAG}_{EFFECTIVE_RESOLUTION}"
 
@@ -247,12 +308,13 @@ print(f"完成後自動釋放 GPU：{'啟用' if AUTO_DISCONNECT_ON_FINISH else 
 """
 
 CELL_04_LOAD_STORYBOARD = r"""
-#@title 3. 同步 GitHub 專案、載入 storyboard.json 與建立媒體驗證／內容快取工具
+#@title 3. 同步 GitHub 專案、載入 storyboard.json 與建立媒體／SHA256 驗證與內容快取工具
 import hashlib
 import json
 import os
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 CACHE_MANIFEST_PATH = WORK_ROOT / "cache_manifest.json"
@@ -270,6 +332,27 @@ def save_cache_manifest() -> None:
 def content_hash(payload: object) -> str:
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()[:12]
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+def download_verified_asset(filename: str, url: str, expected_sha256: str) -> Path:
+    dest = CACHE_DIR / filename
+    if dest.exists() and sha256_file(dest) == expected_sha256:
+        return dest
+    tmp = CACHE_DIR / f"{filename}.tmp"
+    print(f"下載並驗證 {filename}（SHA256）...")
+    urllib.request.urlretrieve(url, tmp)
+    actual = sha256_file(tmp)
+    if actual != expected_sha256:
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"{filename} SHA256 校驗失敗！預期 {expected_sha256}，實得 {actual}")
+    os.replace(tmp, dest)
+    return dest
 
 def probe_duration(media_path: Path) -> float:
     out = subprocess.check_output(
@@ -367,16 +450,21 @@ if STORYBOARD_PATH is None:
 
 STORYBOARD = json.loads(STORYBOARD_PATH.read_text(encoding="utf-8"))
 SHOTS = STORYBOARD["shots"]
-_only_list = [s.strip() for s in ONLY_SHOTS.split(",") if s.strip()]
+_only_list = [s.strip().upper() for s in ONLY_SHOTS.split(",") if s.strip()]
+IS_SUBSET_RUN = False
 if _only_list:
     _wanted = set(_only_list)
-    SHOTS = [s for s in SHOTS if s["id"] in _wanted]
+    SHOTS = [s for s in SHOTS if s["id"].upper() in _wanted]
     if not SHOTS:
         raise ValueError(f"ONLY_SHOTS={ONLY_SHOTS!r} 找不到任何對應鏡頭！")
-    print(f"[INFO] 指定鏡頭模式啟用：僅處理 {[s['id'] for s in SHOTS]}（共 {len(SHOTS)} 鏡）")
+    IS_SUBSET_RUN = True
+    print(f"[INFO] 指定鏡頭模式啟用：僅處理 {[s['id'] for s in SHOTS]}（共 {len(SHOTS)} 鏡；輸出標記 _subset 且不自動釋放 GPU）")
 elif TEST_MAX_SHOTS and TEST_MAX_SHOTS > 0:
-    print(f"[INFO] 測試模式啟用：僅處理前 {TEST_MAX_SHOTS} 個鏡頭（用於實測單鏡耗時與即時 CU 費率）")
+    IS_SUBSET_RUN = True
+    print(f"[INFO] 測試模式啟用：僅處理前 {TEST_MAX_SHOTS} 個鏡頭（輸出標記 _subset 且不自動釋放 GPU）")
     SHOTS = SHOTS[:TEST_MAX_SHOTS]
+OUTPUT_TAG = f"{MODE_TAG}_subset" if IS_SUBSET_RUN else MODE_TAG
+AUDIO_MANIFEST_PATH = WORK_ROOT / ("audio_manifest_subset.json" if IS_SUBSET_RUN else "audio_manifest.json")
 
 VIDEO_SPEC = STORYBOARD["video_spec"]
 OUT_W = int(VIDEO_SPEC.get("width", 1280))
@@ -412,11 +500,9 @@ if validator.exists():
 
 CELL_05_TTS = r"""
 #@title 4. Stage 1：生成英語專業旁白（Kokoro-82M SHA256 驗證 / Edge-TTS）並量測精準秒數
-import hashlib
 import json
 import os
 import subprocess
-import urllib.request
 from pathlib import Path
 import soundfile as sf
 
@@ -430,27 +516,6 @@ KOKORO_ASSETS = {
         "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
     ),
 }
-
-def sha256_file(path: Path) -> str:
-    h = hashlib.sha256()
-    with path.open("rb") as f:
-        for chunk in iter(lambda: f.read(1024 * 1024), b""):
-            h.update(chunk)
-    return h.hexdigest()
-
-def download_verified_asset(filename: str, url: str, expected_sha256: str) -> Path:
-    dest = CACHE_DIR / filename
-    if dest.exists() and sha256_file(dest) == expected_sha256:
-        return dest
-    tmp = CACHE_DIR / f"{filename}.tmp"
-    print(f"下載並驗證 {filename}...")
-    urllib.request.urlretrieve(url, tmp)
-    actual = sha256_file(tmp)
-    if actual != expected_sha256:
-        tmp.unlink(missing_ok=True)
-        raise RuntimeError(f"{filename} SHA256 校驗失敗！預期 {expected_sha256}，實得 {actual}")
-    os.replace(tmp, dest)
-    return dest
 
 active_tts_engine = TTS_ENGINE
 kokoro_instance = None
@@ -534,7 +599,7 @@ for shot in SHOTS:
         flag = "  <-- [WARN] 超過單段 5.04s * 1.25，後製將啟用溫和尾幀延展"
     print(f"  [{sid}] ({shot['type']:16s}) {dur:5.2f}s ({exact_frames} frames){flag}")
 
-(WORK_ROOT / "audio_manifest.json").write_text(
+AUDIO_MANIFEST_PATH.write_text(
     json.dumps(AUDIO_MANIFEST, ensure_ascii=False, indent=2), encoding="utf-8"
 )
 mm, ss = divmod(int(round(total_audio_sec)), 60)
@@ -542,7 +607,7 @@ print(f"\nStage 1 完成！精準全片總長：{total_audio_sec:.1f} 秒（約 
 """
 
 CELL_06_CARDS = r"""
-#@title 5. Stage 2：程式化渲染高解析度繁體中文資訊圖卡（1280×720，Noto Sans CJK TC）
+#@title 5. Stage 2：程式化渲染高解析度英文資訊圖卡（1280×720）
 import re
 import subprocess
 from pathlib import Path
@@ -659,6 +724,8 @@ def render_card_png(shot: dict, out_png: Path) -> None:
                 width=2,
             )
             clines = wrap_text_px(draw, f"● {card['contact']}", f_contact, OUT_W - 210)
+            if len(clines) > 2:
+                print(f"  [WARN] [{shot['id']}] closing contact 超過 2 行將截斷：{clines}")
             ty = cy + (18 if len(clines) == 1 else 10)
             for line in clines[:2]:
                 draw.text((106, ty), line, font=f_contact, fill=(240, 249, 255))
@@ -671,7 +738,10 @@ def render_card_png(shot: dict, out_png: Path) -> None:
     elif layout == "metrics":
         draw_badge(draw, 68, 42, card.get("badge", ""), accent)
         f_head = load_font(36, bold=True)
-        draw.text((68, 102), card["headline"], font=f_head, fill=(248, 250, 252))
+        hlines = wrap_text_px(draw, card["headline"], f_head, OUT_W - 136)
+        if len(hlines) > 1:
+            print(f"  [WARN] [{shot['id']}] metrics headline 換行超過 1 行：{hlines}")
+        draw.text((68, 102), hlines[0], font=f_head, fill=(248, 250, 252))
 
         metrics = card.get("metrics", [])
         n = max(1, len(metrics))
@@ -700,6 +770,8 @@ def render_card_png(shot: dict, out_png: Path) -> None:
         if card.get("note_risk"):
             draw.rounded_rectangle([(68, 396), (OUT_W - 68, 460)], radius=10, fill=(239, 68, 68, 35), outline=(239, 68, 68, 170), width=2)
             rlines = wrap_text_px(draw, f"▲ {card['note_risk']}", f_note, OUT_W - 176)
+            if len(rlines) > 2:
+                print(f"  [WARN] [{shot['id']}] note_risk 超過 2 行將截斷：{rlines}")
             ry = 415 if len(rlines) == 1 else 404
             for line in rlines[:2]:
                 draw.text((88, ry), line, font=f_note, fill=(254, 202, 202))
@@ -707,6 +779,8 @@ def render_card_png(shot: dict, out_png: Path) -> None:
         if card.get("note_ok"):
             draw.rounded_rectangle([(68, 474), (OUT_W - 68, 538)], radius=10, fill=(16, 185, 129, 35), outline=(16, 185, 129, 175), width=2)
             olines = wrap_text_px(draw, f"● {card['note_ok']}", f_note, OUT_W - 176)
+            if len(olines) > 2:
+                print(f"  [WARN] [{shot['id']}] note_ok 超過 2 行將截斷：{olines}")
             oy = 493 if len(olines) == 1 else 482
             for line in olines[:2]:
                 draw.text((88, oy), line, font=f_note, fill=(167, 243, 208))
@@ -715,7 +789,10 @@ def render_card_png(shot: dict, out_png: Path) -> None:
     elif layout == "timeline":
         draw_badge(draw, 56, 42, card.get("badge", ""), accent)
         f_head = load_font(34, bold=True)
-        draw.text((56, 100), card["headline"], font=f_head, fill=(248, 250, 252))
+        hlines = wrap_text_px(draw, card["headline"], f_head, OUT_W - 112)
+        if len(hlines) > 1:
+            print(f"  [WARN] [{shot['id']}] timeline headline 換行超過 1 行：{hlines}")
+        draw.text((56, 100), hlines[0], font=f_head, fill=(248, 250, 252))
 
         events = card.get("events", [])
         n = max(1, len(events))
@@ -759,7 +836,10 @@ def render_card_png(shot: dict, out_png: Path) -> None:
     elif layout == "attack_chain":
         draw_badge(draw, 68, 42, card.get("badge", ""), accent)
         f_head = load_font(34, bold=True)
-        draw.text((68, 100), card["headline"], font=f_head, fill=(248, 250, 252))
+        hlines = wrap_text_px(draw, card["headline"], f_head, OUT_W - 136)
+        if len(hlines) > 1:
+            print(f"  [WARN] [{shot['id']}] attack_chain headline 換行超過 1 行：{hlines}")
+        draw.text((68, 100), hlines[0], font=f_head, fill=(248, 250, 252))
 
         steps = card.get("steps", [])
         n = max(1, len(steps))
@@ -806,6 +886,8 @@ def render_card_png(shot: dict, out_png: Path) -> None:
                 width=2,
             )
             clines = wrap_text_px(draw, f"▲ {card['callout']}", f_cal, OUT_W - 180)
+            if len(clines) > 2:
+                print(f"  [WARN] [{shot['id']}] callout 超過 2 行將截斷：{clines}")
             cy = 486 if len(clines) == 1 else 473
             for line in clines[:2]:
                 draw.text((90, cy), line, font=f_cal, fill=(254, 226, 226))
@@ -814,7 +896,10 @@ def render_card_png(shot: dict, out_png: Path) -> None:
     elif layout == "checklist":
         draw_badge(draw, 68, 38, card.get("badge", ""), accent)
         f_head = load_font(33, bold=True)
-        draw.text((68, 92), card["headline"], font=f_head, fill=(248, 250, 252))
+        hlines = wrap_text_px(draw, card["headline"], f_head, OUT_W - 136)
+        if len(hlines) > 1:
+            print(f"  [WARN] [{shot['id']}] checklist headline 換行超過 1 行：{hlines}")
+        draw.text((68, 92), hlines[0], font=f_head, fill=(248, 250, 252))
 
         items = card.get("items", [])
         f_num = load_font(26, bold=True)
@@ -901,25 +986,39 @@ print("Stage 2 資訊圖卡渲染完成！")
 """
 
 CELL_07_KEYFRAMES = r"""
-#@title 6. Stage 3：生成視覺 Keyframes（RealVisXL V5.0 / SDXL / FLUX ＋ GFPGAN v1.4 五官精修）
+#@title 6. Stage 3：生成視覺 Keyframes（RealVisXL V5.0 / SDXL / FLUX ＋ GFPGAN v1.4 全權重 SHA256 校驗）
 import gc
 import os
+import shutil
 import sys
-import urllib.request
 import torch
+from pathlib import Path
 from PIL import Image, ImageOps
 
-GFPGAN_MODEL_URL = "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth"
+GFPGAN_ASSETS = {
+    "GFPGANv1.4.pth": (
+        "https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth",
+        "e2cd4703ab14f4d01fd1383a8a8b266f9a5833dacee8e6a79d3bf21a1b6be5ad",
+    ),
+    "detection_Resnet50_Final.pth": (
+        "https://github.com/xinntao/facexlib/releases/download/v0.1.0/detection_Resnet50_Final.pth",
+        "6d1de9c2944f2ccddca5f5e010ea5ae64a39845a86311af6fdf30841b0a5a16d",
+    ),
+    "parsing_parsenet.pth": (
+        "https://github.com/xinntao/facexlib/releases/download/v0.2.2/parsing_parsenet.pth",
+        "3d558d8d0e42c20224f13cf5a29c79eba2d59913419f945545d8cf7b72920de2",
+    ),
+}
 
 if RUN_MODE in ("draft_preview", "production_i2v"):
-    def kf_digest_for(shot: dict) -> str:
+    def kf_digest_for(shot: dict, face_restored: bool) -> str:
         return content_hash({
             "image_prompt": shot["image_prompt"],
             "style_anchor": STYLE_ANCHOR,
             "negative_prompt": NEGATIVE_PROMPT,
             "seed": int(shot.get("seed", 42)),
             "model": KEYFRAME_MODEL,
-            "face_restore": bool(FACE_RESTORE),
+            "face_restore": bool(face_restored),
             "w": OUT_W,
             "h": OUT_H,
         })
@@ -929,7 +1028,7 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
         if s["type"] == "ai_video"
         and not (
             SKIP_EXISTING
-            and CACHE_MANIFEST.get(f"kf:{s['id']}") == kf_digest_for(s)
+            and CACHE_MANIFEST.get(f"kf:{s['id']}") == kf_digest_for(s, face_restored=bool(FACE_RESTORE))
             and (KEYFRAME_DIR / f"{s['id']}.png").exists()
             and (KEYFRAME_DIR / f"{s['id']}.png").stat().st_size > 10_000
         )
@@ -956,12 +1055,19 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
             kf_steps, kf_guidance = 4, 0.0
         elif KEYFRAME_MODEL == "realvisxl_v5":
             from diffusers import DPMSolverMultistepScheduler, StableDiffusionXLPipeline
-            kf_pipe = StableDiffusionXLPipeline.from_pretrained(
-                "SG161222/RealVisXL_V5.0",
-                torch_dtype=torch.float16,
-                variant="fp16",
-                use_safetensors=True,
-            )
+            try:
+                kf_pipe = StableDiffusionXLPipeline.from_pretrained(
+                    "SG161222/RealVisXL_V5.0",
+                    torch_dtype=torch.float16,
+                    variant="fp16",
+                    use_safetensors=True,
+                )
+            except ValueError:
+                kf_pipe = StableDiffusionXLPipeline.from_pretrained(
+                    "SG161222/RealVisXL_V5.0",
+                    torch_dtype=torch.float16,
+                    use_safetensors=True,
+                )
             kf_pipe.scheduler = DPMSolverMultistepScheduler.from_config(
                 kf_pipe.scheduler.config,
                 use_karras_sigmas=True,
@@ -996,12 +1102,24 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
                 import numpy as np
                 from gfpgan import GFPGANer
 
-                gfpgan_weights = CACHE_DIR / "GFPGANv1.4.pth"
-                if not gfpgan_weights.exists() or gfpgan_weights.stat().st_size < 10_000_000:
-                    tmp_w = CACHE_DIR / "GFPGANv1.4.pth.tmp"
-                    print("下載 GFPGANv1.4.pth 人臉修復權重...")
-                    urllib.request.urlretrieve(GFPGAN_MODEL_URL, tmp_w)
-                    os.replace(tmp_w, gfpgan_weights)
+                # 下載並以 SHA256 校驗 GFPGAN 主權重與 facexlib 偵測/解析兩份底層權重，避免執行期未驗證下載
+                gfpgan_weights = download_verified_asset("GFPGANv1.4.pth", *GFPGAN_ASSETS["GFPGANv1.4.pth"])
+                facex_det = download_verified_asset("detection_Resnet50_Final.pth", *GFPGAN_ASSETS["detection_Resnet50_Final.pth"])
+                facex_parse = download_verified_asset("parsing_parsenet.pth", *GFPGAN_ASSETS["parsing_parsenet.pth"])
+
+                facex_dir = Path("gfpgan/weights")
+                facex_dir.mkdir(parents=True, exist_ok=True)
+                for fname, src_w in (("detection_Resnet50_Final.pth", facex_det), ("parsing_parsenet.pth", facex_parse)):
+                    expected_sha = GFPGAN_ASSETS[fname][1]
+                    dst_w = facex_dir / fname
+                    if not (dst_w.exists() and sha256_file(dst_w) == expected_sha):
+                        tmp_dst = facex_dir / f"{fname}.tmp"
+                        shutil.copy2(src_w, tmp_dst)
+                        if sha256_file(tmp_dst) != expected_sha:
+                            tmp_dst.unlink(missing_ok=True)
+                            raise RuntimeError(f"複製後的 {dst_w} SHA256 校驗失敗！")
+                        os.replace(tmp_dst, dst_w)
+
                 face_restorer = GFPGANer(
                     model_path=str(gfpgan_weights),
                     upscale=1,
@@ -1009,9 +1127,9 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
                     channel_multiplier=2,
                     bg_upsampler=None,
                 )
-                print("GFPGAN v1.4 人臉精修器初始化完成！")
+                print("GFPGAN v1.4 與 facexlib 權重（全數 SHA256 校驗通過）初始化完成！")
             except Exception as exc:
-                print(f"[WARN] GFPGAN 初始化失敗（{exc}），將保留原 Keyframe 繼續執行。")
+                print(f"[WARN] GFPGAN 初始化失敗（{exc}），將保留原 Keyframe 並於快取標記為未修復（face_restore=False）。")
                 face_restorer = None
 
         for shot in pending_kf:
@@ -1045,6 +1163,7 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
                 # 等比例置中裁切至 1280×720（避免非等比拉伸變形）
                 img = ImageOps.fit(raw_img, (OUT_W, OUT_H), method=Image.Resampling.LANCZOS)
 
+            shot_restored = False
             if face_restorer is not None:
                 try:
                     img_bgr = cv2.cvtColor(np.array(img), cv2.COLOR_RGB2BGR)
@@ -1058,13 +1177,16 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
                     if restored_bgr is not None and restored_faces:
                         img = Image.fromarray(cv2.cvtColor(restored_bgr, cv2.COLOR_BGR2RGB))
                         print(f"  [{sid}] GFPGAN 已修復 {len(restored_faces)} 張人臉五官！")
+                    shot_restored = True
                 except Exception as exc:
-                    print(f"  [WARN] [{sid}] GFPGAN 修復略過：{exc}")
+                    print(f"  [WARN] [{sid}] GFPGAN 修復失敗（{exc}），保留原圖且不標記為已修復。")
+                    shot_restored = False
 
             img.save(str(tmp_png), format="PNG")
             os.replace(tmp_png, out_png)
-            mark_cache_valid(f"kf:{sid}", kf_digest_for(shot))
-            print(f"  [{sid}] Keyframe 完成 -> {out_png.name}")
+            # 僅寫入實際修復狀態；若 GFPGAN 失敗，下次修好後會自動重跑本鏡
+            mark_cache_valid(f"kf:{sid}", kf_digest_for(shot, face_restored=shot_restored))
+            print(f"  [{sid}] Keyframe 完成（face_restored={shot_restored}）-> {out_png.name}")
 
         if face_restorer is not None:
             del face_restorer
@@ -1084,7 +1206,7 @@ if RUN_MODE in ("draft_preview", "production_i2v"):
             target_frames = AUDIO_MANIFEST[sid]["video_frames"]
             dur = AUDIO_MANIFEST[sid]["video_duration"]
             draft_key = f"clip:{MODE_TAG}:{sid}"
-            draft_digest = content_hash({"kf": kf_digest_for(shot), "frames": target_frames})
+            draft_digest = content_hash({"kf": CACHE_MANIFEST.get(f"kf:{sid}", ""), "frames": target_frames})
             if is_cache_hit(draft_key, draft_digest, out_mp4, min_duration=dur * 0.85, expected_frames=target_frames):
                 continue
             animate_png_to_clip(KEYFRAME_DIR / f"{sid}.png", out_mp4, target_frames, ken_burns=True)
@@ -1113,13 +1235,15 @@ def snap_num_frames_wan(target_seconds: float, fps: int = 24, min_frames: int = 
     snapped = ((max(1, raw - 1) + 3) // 4) * 4 + 1
     return max(min_frames, min(max_frames, snapped))
 
-def sync_and_upscale_clip(raw_mp4: Path, out_mp4: Path, target_frames: int) -> None:
+def sync_and_upscale_clip(raw_mp4: Path, out_mp4: Path, target_frames: int, src_fps: int = FPS) -> None:
     # 將 Wan 原始片段等比升頻裁切至 1280×720@24fps，並精準對齊目標整數幀數
+    # 凡來源幀率低於 24fps（如 A14B 16fps）或經 setpts 減速，皆「先 setpts 減速、再 MCI 補幀」，徹底消除複製幀抖動
     target_dur = target_frames / FPS
     src_dur = probe_duration(raw_mp4)
     ratio = target_dur / max(0.1, src_dur)
     tmp_mp4 = out_mp4.with_name(out_mp4.stem + ".tmp.mp4")
 
+    mci_filter = f"minterpolate=fps={FPS}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1"
     scale_filter = (
         f"scale={OUT_W}:{OUT_H}:force_original_aspect_ratio=increase:flags=lanczos,"
         f"crop={OUT_W}:{OUT_H},unsharp=3:3:0.35:3:3:0.0"
@@ -1127,16 +1251,15 @@ def sync_and_upscale_clip(raw_mp4: Path, out_mp4: Path, target_frames: int) -> N
     fade_filter = f"fade=t=in:st=0:d=0.2,fade=t=out:st={max(0.2, target_dur - 0.2):.3f}:d=0.2,format=yuv420p"
 
     if ratio <= 1.0:
-        # 加上 tpad=stop_duration=1 再由 -frames:v 精確截斷，保證任何情況都絕不少幀
-        vf = f"tpad=stop_mode=clone:stop_duration=1.0,{scale_filter},{fade_filter}"
+        prefix = f"{mci_filter}," if src_fps < FPS else ""
+        vf = f"{prefix}tpad=stop_mode=clone:stop_duration=1.0,{scale_filter},{fade_filter}"
     elif ratio <= 1.25:
-        vf = f"setpts={ratio:.4f}*PTS,tpad=stop_mode=clone:stop_duration=1.0,{scale_filter},{fade_filter}"
+        vf = f"setpts={ratio:.4f}*PTS,{mci_filter},tpad=stop_mode=clone:stop_duration=1.0,{scale_filter},{fade_filter}"
     else:
-        # 旁白顯著長於 5.04s 時：使用 1.15x 溫和減速 + 尾幀淡出延展（避免人物倒放穿幫）
         slow_dur = src_dur * 1.15
         pad_sec = max(1.0, target_dur - slow_dur + 0.5)
-        print(f"    [INFO] 音訊 {target_dur:.2f}s > 片段 {src_dur:.2f}s * 1.25，啟用 1.15x 減速 + 尾幀淡出延展")
-        vf = f"setpts=1.15*PTS,tpad=stop_mode=clone:stop_duration={pad_sec:.3f},{scale_filter},{fade_filter}"
+        print(f"    [INFO] 音訊 {target_dur:.2f}s > 片段 {src_dur:.2f}s * 1.25，啟用 1.15x 減速 + MCI 補幀 + 尾幀淡出延展")
+        vf = f"setpts=1.15*PTS,{mci_filter},tpad=stop_mode=clone:stop_duration={pad_sec:.3f},{scale_filter},{fade_filter}"
 
     subprocess.run(
         [
@@ -1155,6 +1278,11 @@ def sync_and_upscale_clip(raw_mp4: Path, out_mp4: Path, target_frames: int) -> N
     atomic_commit_media(tmp_mp4, out_mp4, min_duration=max(0.4, target_dur * 0.85), expected_frames=target_frames)
 
 if RUN_MODE in ("production_t2v", "production_i2v"):
+    effective_guidance = (3.5 if IS_WAN_A14B else 5.0) if float(GUIDANCE_SCALE) <= 0.0 else float(GUIDANCE_SCALE)
+    wan_native_fps = 16 if IS_WAN_A14B else FPS
+    wan_min_frames = 33 if IS_WAN_A14B else 49
+    wan_max_frames = 81 if IS_WAN_A14B else 121
+
     def ai_clip_digest_for(shot: dict) -> str:
         sid = shot["id"]
         return content_hash({
@@ -1162,7 +1290,8 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
             "model": WAN_MODEL_ID,
             "rev": WAN_MODEL_REVISION,
             "steps": int(NUM_INFERENCE_STEPS),
-            "guidance": float(GUIDANCE_SCALE),
+            "guidance": effective_guidance,
+            "wan_fps": wan_native_fps,
             "video_prompt": shot["video_prompt"],
             "style_anchor": STYLE_ANCHOR,
             "negative_prompt": NEGATIVE_PROMPT,
@@ -1210,10 +1339,9 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
             wan_pipe.enable_model_cpu_offload()
             print(f"GPU VRAM={VRAM_GB:.1f}GB｜模型={'A14B MoE' if IS_WAN_A14B else '5B'}，已啟用 enable_model_cpu_offload() + VAE Tiling。")
 
-        wan_native_fps = 16 if IS_WAN_A14B else FPS
-        wan_max_frames = 81 if IS_WAN_A14B else 121
         pipe_call_params = set(inspect.signature(wan_pipe.__call__).parameters.keys())
-        effective_guidance = 3.5 if (IS_WAN_A14B and abs(float(GUIDANCE_SCALE) - 5.0) < 1e-6) else float(GUIDANCE_SCALE)
+        use_seq_offload = False
+        degraded_shots: list[str] = []
         print(f"Wan 原生幀率：{wan_native_fps} fps（max_frames={wan_max_frames}）｜guidance_scale={effective_guidance}")
 
         mod_value = wan_pipe.vae_scale_factor_spatial * wan_pipe.transformer.config.patch_size[1]
@@ -1231,75 +1359,109 @@ if RUN_MODE in ("production_t2v", "production_i2v"):
             out_mp4 = AI_CLIP_DIR / f"{sid}.mp4"
             target_frames = AUDIO_MANIFEST[sid]["video_frames"]
             target_dur = AUDIO_MANIFEST[sid]["video_duration"]
-            n_frames = snap_num_frames_wan(target_dur, fps=wan_native_fps, min_frames=49, max_frames=wan_max_frames)
+            n_frames = snap_num_frames_wan(target_dur, fps=wan_native_fps, min_frames=wan_min_frames, max_frames=wan_max_frames)
 
             t_shot = time.time()
             print(f"[{idx}/{len(pending_ai)}] 生成 {sid}（target={target_dur:.2f}s / {target_frames}f, wan={n_frames}f@{wan_native_fps}fps）...")
 
+            def make_raw_digest(w: int, h: int) -> str:
+                return content_hash({
+                    "model": WAN_MODEL_ID,
+                    "rev": WAN_MODEL_REVISION,
+                    "video_prompt": shot["video_prompt"],
+                    "style_anchor": STYLE_ANCHOR,
+                    "negative_prompt": NEGATIVE_PROMPT,
+                    "seed": int(shot.get("seed", 42)),
+                    "n_frames": n_frames,
+                    "wan_fps": wan_native_fps,
+                    "gen_w": w,
+                    "gen_h": h,
+                    "steps": int(NUM_INFERENCE_STEPS),
+                    "guidance": effective_guidance,
+                    "kf": CACHE_MANIFEST.get(f"kf:{sid}", "") if RUN_MODE == "production_i2v" else "",
+                })
+
             raw_key = f"raw:{MODE_TAG}:{sid}"
-            raw_digest = content_hash({
-                "model": WAN_MODEL_ID,
-                "rev": WAN_MODEL_REVISION,
-                "video_prompt": shot["video_prompt"],
-                "style_anchor": STYLE_ANCHOR,
-                "negative_prompt": NEGATIVE_PROMPT,
-                "seed": int(shot.get("seed", 42)),
-                "n_frames": n_frames,
-                "wan_fps": wan_native_fps,
-                "gen_w": gen_w,
-                "gen_h": gen_h,
-                "steps": int(NUM_INFERENCE_STEPS),
-                "guidance": effective_guidance,
-                "kf": CACHE_MANIFEST.get(f"kf:{sid}", "") if RUN_MODE == "production_i2v" else "",
-            })
+            raw_digest = make_raw_digest(gen_w, gen_h)
+            actual_w, actual_h = gen_w, gen_h
             if not is_cache_hit(raw_key, raw_digest, raw_mp4, min_duration=1.0):
                 full_prompt = f"{shot['video_prompt']}. {STYLE_ANCHOR}"
-                gen = torch.Generator(device="cuda").manual_seed(int(shot.get("seed", 42)))
+                seed_val = int(shot.get("seed", 42))
 
-                kwargs = dict(
-                    prompt=full_prompt,
-                    negative_prompt=NEGATIVE_PROMPT,
-                    height=gen_h,
-                    width=gen_w,
-                    num_frames=n_frames,
-                    guidance_scale=effective_guidance,
-                    num_inference_steps=int(NUM_INFERENCE_STEPS),
-                    generator=gen,
-                )
-                if IS_WAN_A14B and "guidance_scale_2" in pipe_call_params:
-                    kwargs["guidance_scale_2"] = effective_guidance
-                if RUN_MODE == "production_i2v":
-                    kf_path = KEYFRAME_DIR / f"{sid}.png"
-                    if not kf_path.exists():
-                        raise FileNotFoundError(f"找不到 {sid} 的 Keyframe：{kf_path}，請先執行 Stage 3。")
-                    # 等比例置中裁切至 gen_w×gen_h，不拉伸變形
-                    kwargs["image"] = ImageOps.fit(Image.open(kf_path).convert("RGB"), (gen_w, gen_h), method=Image.Resampling.LANCZOS)
+                def build_wan_kwargs(w: int, h: int) -> dict:
+                    kw = dict(
+                        prompt=full_prompt,
+                        negative_prompt=NEGATIVE_PROMPT,
+                        height=h,
+                        width=w,
+                        num_frames=n_frames,
+                        guidance_scale=effective_guidance,
+                        num_inference_steps=int(NUM_INFERENCE_STEPS),
+                        # 一律使用 CPU Generator，確保 offload/重試皆具一致可重現性
+                        generator=torch.Generator(device="cpu").manual_seed(seed_val),
+                    )
+                    if IS_WAN_A14B and "guidance_scale_2" in pipe_call_params:
+                        kw["guidance_scale_2"] = effective_guidance
+                    if RUN_MODE == "production_i2v":
+                        kf_path = KEYFRAME_DIR / f"{sid}.png"
+                        if not kf_path.exists():
+                            raise FileNotFoundError(f"找不到 {sid} 的 Keyframe：{kf_path}，請先執行 Stage 3。")
+                        kw["image"] = ImageOps.fit(Image.open(kf_path).convert("RGB"), (w, h), method=Image.Resampling.LANCZOS)
+                    return kw
 
+                frames = None
+                oom_hit = False
                 try:
-                    frames = wan_pipe(**kwargs).frames[0]
+                    frames = wan_pipe(**build_wan_kwargs(gen_w, gen_h)).frames[0]
                 except torch.cuda.OutOfMemoryError:
-                    print("    [WARN] 偵測到 CUDA OOM，自動切換 sequential_cpu_offload 並重試本鏡頭...")
+                    oom_hit = True
+
+                # 離開 except 區塊後再清理顯存與重試，確保 traceback 不再咬住 GPU tensor
+                if oom_hit:
                     gc.collect()
                     torch.cuda.empty_cache()
-                    wan_pipe.enable_sequential_cpu_offload()
-                    kwargs["generator"] = torch.Generator(device="cuda").manual_seed(int(shot.get("seed", 42)))
-                    frames = wan_pipe(**kwargs).frames[0]
+                    fb_w = (832 // mod_value) * mod_value
+                    fb_h = (480 // mod_value) * mod_value
+                    if (gen_w, gen_h) != (fb_w, fb_h):
+                        print(f"    [WARN] {gen_w}×{gen_h} 發生 CUDA OOM，降解析度至 {fb_w}×{fb_h} 降低 activation 顯存並重試...")
+                        actual_w, actual_h = fb_w, fb_h
+                        frames = wan_pipe(**build_wan_kwargs(fb_w, fb_h)).frames[0]
+                        degraded_shots.append(f"{sid} ({actual_w}×{actual_h} OOM 降解析度)")
+                    elif not use_seq_offload:
+                        print("    [WARN] 480P 仍發生 CUDA OOM，移除既有 hooks 並改用 sequential_cpu_offload 重試...")
+                        if hasattr(wan_pipe, "remove_all_hooks"):
+                            wan_pipe.remove_all_hooks()
+                        wan_pipe.enable_sequential_cpu_offload()
+                        use_seq_offload = True
+                        frames = wan_pipe(**build_wan_kwargs(gen_w, gen_h)).frames[0]
+                        degraded_shots.append(f"{sid} ({actual_w}×{actual_h} sequential_cpu_offload)")
+                    else:
+                        raise torch.cuda.OutOfMemoryError(f"[{sid}] 在 480P + sequential_cpu_offload 下仍記憶體不足。")
 
                 tmp_raw = raw_mp4.with_name(raw_mp4.stem + ".tmp.mp4")
                 export_to_video(frames, str(tmp_raw), fps=wan_native_fps)
                 atomic_commit_media(tmp_raw, raw_mp4, min_duration=1.0)
-                mark_cache_valid(raw_key, raw_digest)
+                # 寫入實際解析度的快取雜湊；若因 OOM 降級至 480P，未來在更大 VRAM 上重跑會自動補算原生 720P
+                mark_cache_valid(raw_key, make_raw_digest(actual_w, actual_h))
                 torch.cuda.empty_cache()
 
-            sync_and_upscale_clip(raw_mp4, out_mp4, target_frames)
-            mark_cache_valid(f"clip:{MODE_TAG}:{sid}", ai_clip_digest_for(shot))
+            sync_and_upscale_clip(raw_mp4, out_mp4, target_frames, src_fps=wan_native_fps)
+            if (actual_w, actual_h) == (gen_w, gen_h):
+                mark_cache_valid(f"clip:{MODE_TAG}:{sid}", ai_clip_digest_for(shot))
+            else:
+                mark_cache_valid(
+                    f"clip:{MODE_TAG}:{sid}",
+                    content_hash({"base": ai_clip_digest_for(shot), "degraded_res": [actual_w, actual_h]}),
+                )
             elapsed = time.time() - t_shot
-            print(f"  ✓ {sid} 完成（{target_frames}f，耗時 {elapsed:.1f}s）-> {out_mp4}")
+            print(f"  ✓ {sid} 完成（{actual_w}×{actual_h} -> {target_frames}f，耗時 {elapsed:.1f}s）-> {out_mp4}")
 
         del wan_pipe, vae
         gc.collect()
         torch.cuda.empty_cache()
         print(f"\nStage 4 完成！總耗時 {(time.time() - t0_all) / 60:.1f} 分鐘。")
+        if degraded_shots:
+            print(f"[WARN] 以下鏡頭因 OOM 啟用降級備援（未來換更大 VRAM 時將自動重算）：{', '.join(degraded_shots)}")
     else:
         print(f"模式 {MODE_TAG} 下所有 AI 動態短片皆已存在且驗證通過，略過生成。")
 else:
@@ -1374,9 +1536,9 @@ for idx, shot in enumerate(SHOTS, start=1):
 
     cursor += target_dur
 
-# 2. 寫出外掛 SRT 與半透明底框 ASS 字幕檔
-srt_path = OUTPUT_DIR / f"{EPISODE_ID}_{MODE_TAG}_zh-TW.srt"
-ass_path = WORK_ROOT / f"{EPISODE_ID}_{MODE_TAG}_zh-TW.ass"
+# 2. 寫出外掛 SRT 與半透明底框 ASS 字幕檔（局部測試模式自動加上 _subset 後綴，絕不覆蓋完整成片）
+srt_path = OUTPUT_DIR / f"{EPISODE_ID}_{OUTPUT_TAG}_zh-TW.srt"
+ass_path = WORK_ROOT / f"{EPISODE_ID}_{OUTPUT_TAG}_zh-TW.ass"
 srt_path.write_text("\n".join(srt_blocks), encoding="utf-8")
 
 # 注意：ASS 顏色格式為 &HAABBGGRR（AA=00 不透明、AA=66 約 60% 不透明）；BorderStyle=3 時 OutlineColour 即底框色
@@ -1399,12 +1561,12 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 ass_path.write_text(ass_header + "\n".join(ass_events) + "\n", encoding="utf-8")
 
 # 3. 串接完整無損主音軌與視訊軌，單次封裝為乾淨母帶（零 AAC priming 累積漂移）
-video_list_path = WORK_ROOT / f"concat_video_{MODE_TAG}.txt"
-audio_list_path = WORK_ROOT / f"concat_audio_{MODE_TAG}.txt"
+video_list_path = WORK_ROOT / f"concat_video_{OUTPUT_TAG}.txt"
+audio_list_path = WORK_ROOT / f"concat_audio_{OUTPUT_TAG}.txt"
 video_list_path.write_text("\n".join(video_concat_entries) + "\n", encoding="utf-8")
 audio_list_path.write_text("\n".join(audio_concat_entries) + "\n", encoding="utf-8")
 
-master_wav = WORK_ROOT / f"master_audio_{MODE_TAG}.wav"
+master_wav = WORK_ROOT / f"master_audio_{OUTPUT_TAG}.wav"
 tmp_mwav = master_wav.with_name(master_wav.stem + ".tmp.wav")
 subprocess.run(
     [
@@ -1418,8 +1580,8 @@ subprocess.run(
 )
 atomic_commit_media(tmp_mwav, master_wav, min_duration=cursor * 0.85)
 
-clean_mp4 = OUTPUT_DIR / f"{EPISODE_ID}_{MODE_TAG}_clean_nosub.mp4"
-final_mp4 = OUTPUT_DIR / f"{EPISODE_ID}_{MODE_TAG}_final_subbed.mp4"
+clean_mp4 = OUTPUT_DIR / f"{EPISODE_ID}_{OUTPUT_TAG}_clean_nosub.mp4"
+final_mp4 = OUTPUT_DIR / f"{EPISODE_ID}_{OUTPUT_TAG}_final_subbed.mp4"
 
 tmp_clean = clean_mp4.with_name(clean_mp4.stem + ".tmp.mp4")
 subprocess.run(
@@ -1458,7 +1620,9 @@ atomic_commit_media(tmp_final, final_mp4, min_duration=cursor * 0.85)
 final_dur = probe_duration(final_mp4)
 size_mb = final_mp4.stat().st_size / (1024 * 1024)
 print("=== 最終影片合成完成 ===")
-print(f"執行模式標籤          ：{MODE_TAG}")
+print(f"執行模式標籤          ：{OUTPUT_TAG}")
+if IS_SUBSET_RUN:
+    print("[INFO] 本次為局部鏡頭測試輸出（*_subset*），未覆蓋完整 25 鏡成片；欲輸出完整成片請清空 ONLY_SHOTS 並設 TEST_MAX_SHOTS=0。")
 print(f"最終成片（硬燒繁中字幕）：{final_mp4} ({final_dur:.1f}s, {size_mb:.1f} MB)")
 print(f"無字幕母帶（供 LMS）   ：{clean_mp4}")
 print(f"外掛繁中字幕檔（SRT）  ：{srt_path}")
@@ -1482,12 +1646,14 @@ else:
     print("成品請直接從 Google Drive 開啟播放與下載。")
 
 if AUTO_DISCONNECT_ON_FINISH:
-    if not USE_GOOGLE_DRIVE:
-        print("[WARN] 未掛載 Google Drive，為避免成品遺失，已略過自動釋放執行階段！請先手動下載檔案後再關閉執行階段。")
+    if IS_SUBSET_RUN:
+        print("[INFO] 本次為局部測試（ONLY_SHOTS / TEST_MAX_SHOTS），保留 GPU 執行階段與已下載模型快取，略過自動釋放。")
+    elif not (DRIVE_MOUNTED and str(WORK_ROOT).startswith("/content/drive") and is_drive_actually_mounted()):
+        print("[WARN] 未偵測到有效的 /content/drive 掛載點，為避免本機成品遺失，已略過自動釋放執行階段！請先手動下載檔案後再關閉。")
     elif not is_valid_media(final_mp4):
         print("[WARN] 找不到有效成品檔案，已略過自動釋放執行階段以便你檢查日誌。")
     else:
-        print("正在將檔案完整寫入 Google Drive（等待 15 秒同步緩衝）...")
+        print("已確認 Google Drive 有效掛載，正在完整寫入同步（等待 15 秒緩衝）...")
         os.sync()
         time.sleep(15)
         try:
