@@ -51,7 +51,7 @@
 | **S15** | `ai_video` | Think patching tools and protecting keys is only IT's job? Think again. | 以為更新工具或管金鑰只是 IT 的事？<br>其實與每位員工息息相關。 | 陽光灑落的現代台北辦公室俯角過肩鏡頭：聚焦筆電、筆記本與同仁協作手勢。 |
 | **S16** | `ai_video` | Unpatched internal tools and unapproved shadow IT both open quiet back doors. | 未及時更新的內部工具與影子 IT，<br>都會為攻擊者敞開隱密後門。 | 忙碌辦公桌側面特寫：聚焦雙手急促敲擊銀色筆電鍵盤，螢幕邊緣映出微弱琥珀警訊光。 |
 | **S17** | `ai_video` | Paste keys into code or chats, and one breach unlocks everything. | 把金鑰貼進程式碼或聊天室，<br>單一破口就會讓核心系統全數失守。 | 雙手停頓在筆電鍵盤上方，螢幕失焦倒影浮現柔和琥珀提醒光環。 |
-| **S18** | `ai_video` | When customers report strange scams, frontline staff are our earliest radar. | 當顧客回報異常詐騙時，<br>第一線同仁就是公司最早的預警雷達。 | 商務休閒客服專員平視 3/4 中景（50mm）：配戴耳麥、眼神專注有神掃視前方螢幕，察覺異狀後迅速拿起話筒通報。 |
+| **S18** | `ai_video` | When customers report strange scams, frontline staff are our earliest radar. | 當顧客回報異常詐騙時，<br>第一線同仁就是公司最早的預警雷達。 | 商務休閒客服專員平視 3/4 中景（50mm）：配戴耳麥、眼神專注有神掃視前方螢幕，察覺異狀後迅速敲鍵盤升級通報。 |
 
 ---
 
