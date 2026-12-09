@@ -66,8 +66,8 @@
         "2026 年 11 月 25 日起，台灣知名訂位平台",
         "inline 陸續遭到外部惡意網路攻擊。"
       ],
-      "image_prompt": "Modern Taipei upscale restaurant reception stand at dusk with a sleek reservation tablet glowing sapphire blue on wood counter, subtle amber warning glow in blurred dining background, architectural documentary photography",
-      "video_prompt": "Smooth slow tracking shot past a modern Taipei restaurant reception counter at dusk, a sleek reservation tablet glowing sapphire blue while a subtle amber warning light pulses softly across the blurred evening dining room"
+      "image_prompt": "Empty modern Taipei restaurant reception counter at dusk, sleek reservation tablet on a stand with a plain glowing sapphire screen on warm wood, faint amber glow in blurred dining background, architectural photography",
+      "video_prompt": "Static locked-off shot of the empty modern Taipei restaurant reception counter at dusk, the reservation tablet stays still on its stand while its plain sapphire screen and a faint amber warning light pulse softly, no people or hands enter the frame"
     },
     {
       "id": "S04",
@@ -162,8 +162,8 @@
         "業者通知受影響者，並於官網 inline.app",
         "提供查詢表單（7 個工作天內回覆）。"
       ],
-      "image_prompt": "Clean over-the-shoulder shot of hands typing on a stationary silver laptop resting firmly on a bright Taipei office desk, minimalist sapphire screen with a single glowing cyan checkmark shield icon",
-      "video_prompt": "Static locked-off tripod shot over the shoulder of hands typing gently on a stationary silver laptop resting firmly on the office desk, laptop body and sapphire screen stay completely motionless and fixed in place while the cyan shield glows steadily"
+      "image_prompt": "Static eye-level shot of a stationary silver laptop centered on a bright Taipei office desk, keyboard level and square to frame, plain sapphire screen with one large glowing cyan checkmark shield icon",
+      "video_prompt": "Static locked-off tripod shot of the stationary silver laptop on the bright office desk, laptop body, keyboard and sapphire screen stay completely still and level, only the cyan shield icon glows and pulses gently, soft daylight, no hands or people enter the frame"
     },
     {
       "id": "S08",
@@ -209,8 +209,8 @@
         "刷卡由 PCI DSS 金流 TapPay 隔離處理，",
         "完整卡號與安全碼未存於平台中。"
       ],
-      "image_prompt": "Macro studio shot of a translucent sapphire glass payment card sealed inside concentric emerald and gold protective light rings against a dark navy background, refined 3D aesthetic",
-      "video_prompt": "Slow cinematic macro orbit around a translucent sapphire payment card floating safely inside rotating concentric emerald and gold protective verification rings against a dark navy studio backdrop"
+      "image_prompt": "Macro studio shot of a plain blank frosted sapphire glass card with a smooth unprinted surface floating inside concentric emerald and gold light rings, dark navy background, refined 3D aesthetic",
+      "video_prompt": "Slow cinematic macro orbit around the plain frosted sapphire glass card floating intact and unchanged at the center while concentric emerald and gold protective rings rotate smoothly around it against a dark navy backdrop"
     },
     {
       "id": "S10",
@@ -223,7 +223,7 @@
         "讓整通詐騙電話聽起來格外真實。"
       ],
       "image_prompt": "Dark minimalist glass cyber chamber where four glowing amber geometric data shards converge along thin crimson light threads into a sharp red phishing hook silhouette, dramatic volumetric lighting",
-      "video_prompt": "Smooth cinematic dolly-in inside a dark glass digital chamber as glowing amber data shards drift together along crimson light threads and snap into a luminous red phishing hook silhouette"
+      "video_prompt": "Smooth slow dolly-in inside an empty sealed dark glass chamber as glowing amber data shards drift together along crimson light threads and snap into a luminous red fishhook shape, no people or silhouettes appear anywhere"
     },
     {
       "id": "S11",
@@ -235,8 +235,8 @@
         "歹徒假冒餐廳、平台或銀行來電，",
         "以取消訂位、退還訂金或付款異常誘騙轉帳。"
       ],
-      "image_prompt": "Side three-quarter medium shot of a young Taiwanese office worker in a modern Taipei hallway holding a phone to his ear, alert skeptical brow, eyes looking forward thoughtfully, subtle amber glass reflection, 50mm",
-      "video_prompt": "Smooth slow dolly-in side three-quarter medium shot of the young Taiwanese office worker holding a smartphone to his ear in a modern Taipei corridor, skeptical alert expression with natural normal blinking and subtle furrowed brow"
+      "image_prompt": "Side three-quarter medium shot of a young Taiwanese office worker in a modern Taipei hallway pressing a slim smartphone flat to his ear, alert skeptical brow, eyes looking forward, amber glass reflection, 50mm",
+      "video_prompt": "Smooth slow dolly-in side three-quarter medium shot of the young Taiwanese office worker pressing a slim cordless smartphone flat against his ear with the screen facing his cheek in a modern Taipei corridor, skeptical alert expression with natural normal blinking and subtle furrowed brow"
     },
     {
       "id": "S12",
@@ -248,8 +248,8 @@
         "也要提防偽造的「外洩查詢表單」連結，",
         "專門騙取完整卡號、帳密與簡訊驗證碼。"
       ],
-      "image_prompt": "Tight over-the-shoulder close-up of a person's hand pausing above a smartphone screen at a cafe table, abstract glowing crimson warning triangle hovering softly above the blurred glass display",
-      "video_prompt": "Slow over-the-shoulder close-up of a hand hovering cautiously above a glowing smartphone screen without tapping as a soft crimson warning triangle pulses gently over the out-of-focus display"
+      "image_prompt": "Tight over-the-shoulder close-up of a hand holding a smartphone at a cafe table, thumb resting on the phone edge, screen showing one large crimson warning triangle on a plain dark background",
+      "video_prompt": "Static close-up of a hand holding a smartphone still above a cafe table, thumb resting on the phone edge away from the screen, a single crimson warning triangle pulses gently on the plain dark display, nothing is tapped"
     },
     {
       "id": "S13",
@@ -262,7 +262,7 @@
         "不再需要的資料，留越久風險越大。"
       ],
       "image_prompt": "Dark modern glass archive vault overflowing with stacked translucent amber data cubes glowing dimly with dusty light beams in a navy server chamber, atmospheric volumetric depth",
-      "video_prompt": "Slow steady push-in toward a towering glass archive chamber stacked with glowing amber historical data cubes as subtle warning light ripples quietly across the older layers"
+      "video_prompt": "Slow steady push-in toward a towering glass archive chamber stacked with glowing amber historical data cubes as subtle warning light ripples quietly across the older layers, the chamber stays completely empty with no people walking through"
     },
     {
       "id": "S14",
@@ -274,8 +274,8 @@
         "消費平台的個資外洩絕不只是私事，",
         "風險很快就會外溢到我們的日常職場。"
       ],
-      "image_prompt": "Wide eye-level shot across a bright sunlit modern Taipei glass conference room, colleagues seated calmly around a clean oak table with closed notebooks, coffee cups, and tidy desk plants, architectural documentary photography",
-      "video_prompt": "Slow subtle dolly-in wide shot across a bright sunlit modern Taipei glass conference room as colleagues seated around a clean oak table listen calmly and nod slightly in quiet discussion, soft daylight streaming through floor-to-ceiling windows"
+      "image_prompt": "Wide eye-level shot across a bright sunlit modern Taipei glass conference room, four colleagues seated calmly around a clean oak table, hands resting on closed notebooks, coffee cups, tidy plants, documentary photography",
+      "video_prompt": "Static wide shot with a very slow subtle push-in across the sunlit glass conference room, four seated colleagues listen calmly with hands resting on the table and nod slightly, no one stands, reaches or gestures, soft daylight through floor-to-ceiling windows"
     },
     {
       "id": "S15",
@@ -287,8 +287,8 @@
         "若用公司信箱幫客戶或部門線上訂位，",
         "企業 Email 可能流進駭客釣魚名單。"
       ],
-      "image_prompt": "Straight-on symmetrical over-the-shoulder medium shot behind an employee seated squarely at a clean Taipei desk, hands typing on a straight rectangular desktop keyboard directly before a centered dark monitor with subtle amber edge glow",
-      "video_prompt": "Static locked-off tripod shot behind an employee seated squarely at a clean desk, hands typing gently on a straight level desktop keyboard while the centered dark monitor stays completely motionless and fixed in place, soft amber edge reflection"
+      "image_prompt": "Rear over-the-shoulder medium shot of an employee seated at a clean Taipei desk, head at frame left, hands resting on a level straight keyboard, centered dark monitor with subtle amber edge glow",
+      "video_prompt": "Static locked-off tripod shot over the employee's shoulder, hands resting lightly on the level desktop keyboard, monitor and keyboard stay completely still and straight, soft amber edge glow pulses slowly on the dark screen"
     },
     {
       "id": "S16",
@@ -326,8 +326,8 @@
         "防線一：公私帳號嚴格分離，",
         "絕不在外部平台使用公司信箱或工作密碼。"
       ],
-      "image_prompt": "Minimalist sunlit oak desk top-down angled shot showing a sleek navy corporate keycard on the left and a teal personal smartphone on the right separated by a crisp glowing cyan divider line",
-      "video_prompt": "Slow smooth glide across a clean sunlit oak desk as a subtle glowing cyan light barrier illuminates cleanly between a navy corporate keycard on the left and a personal smartphone on the right"
+      "image_prompt": "Top-down flat lay of a clean sunlit oak desk, a plain navy keycard on the left and a plain teal smartphone lying face-down on the right, separated by a crisp glowing cyan light line",
+      "video_prompt": "Static overhead shot of the clean sunlit oak desk, the navy keycard and face-down smartphone stay perfectly still while the cyan light line between them glows brighter, no hands or people enter the frame"
     },
     {
       "id": "S19",
@@ -352,8 +352,8 @@
         "防線三：不點可疑簡訊或信件連結，",
         "自行開官網查證，或撥 165 反詐諮詢。"
       ],
-      "image_prompt": "Clean over-the-shoulder shot of an employee's hands typing on a stationary silver laptop resting firmly on a sunlit desk, minimalist emerald screen with a single crisp silver padlock icon, optimistic daylight",
-      "video_prompt": "Static locked-off tripod close-up of an employee's hands typing calmly on a stationary silver laptop resting firmly on the sunlit desk, laptop body and emerald padlock screen remain completely steady and motionless in place, soft daylight"
+      "image_prompt": "Static eye-level shot of a stationary silver laptop on a sunlit desk, keyboard level and square to frame, plain emerald screen with one large crisp silver padlock icon, optimistic daylight",
+      "video_prompt": "Static locked-off tripod shot of the stationary silver laptop on the sunlit desk, laptop body, keyboard and emerald screen stay completely still and level while the silver padlock icon glows brighter and settles, soft daylight, no hands or people enter the frame"
     },
     {
       "id": "S21",
@@ -366,7 +366,7 @@
         "發現可疑釣魚或異常立即通報。"
       ],
       "image_prompt": "Crystal-clear digital glass vault where outdated amber cubes dissolve peacefully into sparkling emerald light particles inside concentric sapphire security rings, dark navy backdrop, refined 3D aesthetic",
-      "video_prompt": "Smooth cinematic shot inside a translucent digital vault as outdated amber data cubes dissolve cleanly into sparkling emerald particles while concentric sapphire security rings lock smoothly around the core"
+      "video_prompt": "Smooth slow push-in inside an empty translucent digital vault as outdated amber data cubes dissolve cleanly into sparkling emerald particles while concentric sapphire security rings lock smoothly around the core, no people or hands enter the frame"
     },
     {
       "id": "S22",
