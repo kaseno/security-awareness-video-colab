@@ -1,0 +1,442 @@
+{
+  "schema_version": "1.1",
+  "episode_id": "ep02_inline_booking_data_breach",
+  "title_zh": "一張餐廳訂位紀錄，為何變成精準詐騙入口？從 inline 訂位平台資安事件看全員防詐與個資防線",
+  "title_en": "How Old Dining Records Fuel Precision Scams: Lessons from the inline Booking Platform Breach",
+  "target_audience": "全體員工",
+  "language": {
+    "narration": "en-US",
+    "subtitles": "zh-TW"
+  },
+  "video_spec": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "ai_max_clip_seconds": 5.04,
+    "transition_seconds": 0.25,
+    "shot_pad_seconds": 0.35
+  },
+  "tts_defaults": {
+    "kokoro_voice": "am_michael",
+    "kokoro_speed": 1.0,
+    "edge_voice": "en-US-AndrewNeural",
+    "edge_rate": "+0%"
+  },
+  "style_anchor": "Cinematic corporate documentary, photorealistic Taipei tech aesthetic, navy-teal grading, amber-crimson accents, tack-sharp focus, natural skin texture",
+  "negative_prompt": "text, watermark, subtitles, logo, blurry, low quality, worst quality, distorted face, looking at camera, dead eyes, vacant stare, unblinking stare, oversized eyes, drooping eyelids, asymmetric eyes, deformed hands, extra fingers, waxy skin, cartoon, anime",
+  "shots": [
+    {
+      "id": "S01",
+      "chapter": "Ch.1 開場與事件衝擊",
+      "type": "infographic_card",
+      "narration_en": "What starts as a routine restaurant booking can quickly become the hook for a convincing scam.",
+      "subtitles_zh": [
+        "一筆再平常不過的餐廳訂位紀錄，",
+        "可能瞬間變成精準詐騙的誘餌。"
+      ],
+      "card": {
+        "layout": "title",
+        "badge": "SECURITY AWARENESS | REAL CASE STUDY EP02",
+        "headline": "How Old Dining Records Fuel Precision Scams",
+        "subheadline": "Lessons from the inline Booking Platform Breach",
+        "accent_color": "#38BDF8",
+        "footer": "November 2026 Real-World Incident  |  Mandatory for All Employees"
+      }
+    },
+    {
+      "id": "S02",
+      "chapter": "Ch.1 開場與事件衝擊",
+      "type": "ai_video",
+      "seed": 2002,
+      "narration_en": "Imagine a text naming your restaurant and your card's last four digits.",
+      "subtitles_zh": [
+        "想像一則簡訊竟準確說出你去過的餐廳，",
+        "連訂位紀錄與信用卡末 4 碼都一字不差。"
+      ],
+      "image_prompt": "Side three-quarter medium shot of a young Taiwanese woman in a Taipei cafe at dusk holding her phone up, eyes focused directly on the screen, warm catchlights, slight concern, 50mm",
+      "video_prompt": "Slow subtle dolly-in side three-quarter medium shot of the young Taiwanese woman in a Taipei cafe at dusk, eyes fixed directly on her smartphone screen with natural normal blinking while reading with mild concern and gently scrolling her thumb, warm amber glow and cafe bokeh"
+    },
+    {
+      "id": "S03",
+      "chapter": "Ch.1 開場與事件衝擊",
+      "type": "ai_video",
+      "seed": 2003,
+      "narration_en": "Starting November 25, Taiwan's popular booking platform inline faced external cyberattacks.",
+      "subtitles_zh": [
+        "2026 年 11 月 25 日起，台灣知名訂位平台",
+        "inline 陸續遭到外部惡意網路攻擊。"
+      ],
+      "image_prompt": "Modern Taipei upscale restaurant reception stand at dusk with a sleek reservation tablet glowing sapphire blue on wood counter, subtle amber warning glow in blurred dining background, architectural documentary photography",
+      "video_prompt": "Smooth slow tracking shot past a modern Taipei restaurant reception counter at dusk, a sleek reservation tablet glowing sapphire blue while a subtle amber warning light pulses softly across the blurred evening dining room"
+    },
+    {
+      "id": "S04",
+      "chapter": "Ch.1 開場與事件衝擊",
+      "type": "infographic_card",
+      "narration_en": "Unauthorized access hit mostly pre-February 2026 records—names, phones, emails, bookings, and some card last-four digits—while full card numbers and CVVs stayed safe.",
+      "subtitles_zh": [
+        "姓名、電話、Email 與訂位紀錄遭存取，",
+        "完整卡號與安全碼未存於平台中。"
+      ],
+      "card": {
+        "layout": "metrics",
+        "badge": "BREACH SCOPE SUMMARY (OFFICIAL NOTICE DEC 2026)",
+        "headline": "Older Booking Records Accessed Without Authorization",
+        "metrics": [
+          {
+            "value": "Nov 25",
+            "label": "External Attacks Began (2026)"
+          },
+          {
+            "value": "Pre-Feb 2026",
+            "label": "Mostly Older Historical Records"
+          },
+          {
+            "value": "Last 4 Digits",
+            "label": "Only on Some Deposit Orders"
+          }
+        ],
+        "note_risk": "Exposed: Name, Phone, Email, Booking Details (Some Deposit Orders: Cardholder Name & Card Last 4)",
+        "note_ok": "NOT Exposed: Full Credit Card Numbers & CVV (Isolated via PCI DSS Payment Gateway TapPay)",
+        "accent_color": "#F59E0B"
+      }
+    },
+    {
+      "id": "S05",
+      "chapter": "Ch.2 關鍵時間軸與平台應變",
+      "type": "infographic_card",
+      "narration_en": "Attacks began November 25, audits detected access November 26, abnormal routes were blocked, and notices followed in early December.",
+      "subtitles_zh": [
+        "11/25 遭攻擊、11/26 盤查發現異常存取，",
+        "業者隨即封鎖路徑並於 12 月初公告通知。"
+      ],
+      "card": {
+        "layout": "timeline",
+        "badge": "NOV–DEC 2026 INCIDENT KEY TIMELINE",
+        "headline": "Detected Next Day; Abnormal Access Paths Blocked",
+        "events": [
+          {
+            "date": "11/25",
+            "title": "External Attacks Begin",
+            "desc": "Sustained malicious external attacks began targeting inline systems"
+          },
+          {
+            "date": "11/26",
+            "title": "Breach Detected",
+            "desc": "Internal audit spotted unauthorized booking access; IR activated"
+          },
+          {
+            "date": "Nov 26+",
+            "title": "Paths Blocked",
+            "desc": "Confirmed abnormal access routes blocked; defenses hardened"
+          },
+          {
+            "date": "Early Dec",
+            "title": "Notice & Inquiry Form",
+            "desc": "Email & SMS alerts sent; official inquiry form opened to users"
+          }
+        ],
+        "accent_color": "#EF4444"
+      }
+    },
+    {
+      "id": "S06",
+      "chapter": "Ch.2 關鍵時間軸與平台應變",
+      "type": "ai_video",
+      "seed": 2006,
+      "narration_en": "inline's team blocked confirmed abnormal access routes and hardened defenses.",
+      "subtitles_zh": [
+        "inline 已封鎖異常存取路徑，",
+        "並同步強化系統安全防禦。"
+      ],
+      "image_prompt": "Over-the-shoulder shot behind two cybersecurity engineers in a dark modern SOC at night, sharp focus on hands typing as curved monitors display abstract crimson alert paths shifting to locked emerald shields",
+      "video_prompt": "Smooth slow push-in over the shoulder of two cybersecurity engineers typing intently in a dark SOC at night as glowing crimson intrusion paths on the curved monitors lock down into luminous emerald security shields"
+    },
+    {
+      "id": "S07",
+      "chapter": "Ch.2 關鍵時間軸與平台應變",
+      "type": "ai_video",
+      "seed": 2007,
+      "narration_en": "inline began notifying affected users and opened an official inquiry form.",
+      "subtitles_zh": [
+        "業者通知受影響者，並於官網 inline.app",
+        "提供查詢表單（7 個工作天內回覆）。"
+      ],
+      "image_prompt": "Clean over-the-shoulder close-up of hands typing on a silver laptop in a bright Taipei office, screen showing an abstract sapphire verification portal with a luminous cyan checkmark shield",
+      "video_prompt": "Smooth over-the-shoulder close-up of hands typing calmly on the silver laptop as the sapphire verification portal glows softly and a luminous cyan checkmark shield locks cleanly into place"
+    },
+    {
+      "id": "S08",
+      "chapter": "Ch.3 「末 4 碼」為何危險？精準詐騙拆解",
+      "type": "infographic_card",
+      "narration_en": "Last-four digits alone cannot charge your card, yet paired with real booking history they power ruthless impersonation scams.",
+      "subtitles_zh": [
+        "單憑信用卡末 4 碼並無法直接盜刷，",
+        "但搭配真實訂位紀錄，卻是精準詐騙的利器。"
+      ],
+      "card": {
+        "layout": "attack_chain",
+        "badge": "SECONDARY SCAM PLAYBOOK ANALYSIS",
+        "headline": "How Leaked Booking Data Turns Into Precision Scams",
+        "steps": [
+          {
+            "step": "STEP 1",
+            "title": "Stitch Leaked Facts",
+            "desc": "Combine real name, phone, email, past restaurant & card last 4 digits"
+          },
+          {
+            "step": "STEP 2",
+            "title": "Impersonate Brand",
+            "desc": "Fake restaurant, inline, or bank claims refund or booking error"
+          },
+          {
+            "step": "STEP 3",
+            "title": "Steal Full Access",
+            "desc": "Trick victims into phishing links, ATM transfers, or revealing card, CVV, OTP"
+          }
+        ],
+        "callout": "Card last-4 digits alone cannot charge you—scammers exploit them to build instant credibility",
+        "accent_color": "#EF4444"
+      }
+    },
+    {
+      "id": "S09",
+      "chapter": "Ch.3 「末 4 碼」為何危險？精準詐騙拆解",
+      "type": "ai_video",
+      "seed": 2009,
+      "narration_en": "Payment gateway TapPay kept full card numbers and CVVs off inline.",
+      "subtitles_zh": [
+        "刷卡由 PCI DSS 金流 TapPay 隔離處理，",
+        "完整卡號與安全碼未存於平台中。"
+      ],
+      "image_prompt": "Macro studio shot of a translucent sapphire glass payment card sealed inside concentric emerald and gold protective light rings against a dark navy background, refined 3D aesthetic",
+      "video_prompt": "Slow cinematic macro orbit around a translucent sapphire payment card floating safely inside rotating concentric emerald and gold protective verification rings against a dark navy studio backdrop"
+    },
+    {
+      "id": "S10",
+      "chapter": "Ch.3 「末 4 碼」為何危險？精準詐騙拆解",
+      "type": "ai_video",
+      "seed": 2010,
+      "narration_en": "Scammers stitch your booking details and last four digits to sound authentic.",
+      "subtitles_zh": [
+        "歹徒拼湊姓名、訂位紀錄與末 4 碼，",
+        "讓整通詐騙電話聽起來格外真實。"
+      ],
+      "image_prompt": "Dark minimalist glass cyber chamber where four glowing amber geometric data shards converge along thin crimson light threads into a sharp red phishing hook silhouette, dramatic volumetric lighting",
+      "video_prompt": "Smooth cinematic dolly-in inside a dark glass digital chamber as glowing amber data shards drift together along crimson light threads and snap into a luminous red phishing hook silhouette"
+    },
+    {
+      "id": "S11",
+      "chapter": "Ch.3 「末 4 碼」為何危險？精準詐騙拆解",
+      "type": "ai_video",
+      "seed": 2011,
+      "narration_en": "Fake restaurant, platform, or bank callers claim refunds or payment errors.",
+      "subtitles_zh": [
+        "歹徒假冒餐廳、平台或銀行來電，",
+        "以取消訂位、退還訂金或付款異常誘騙轉帳。"
+      ],
+      "image_prompt": "Side three-quarter medium shot of a young Taiwanese office worker in a modern Taipei hallway holding a phone to his ear, alert skeptical brow, eyes looking forward thoughtfully, subtle amber glass reflection, 50mm",
+      "video_prompt": "Smooth slow dolly-in side three-quarter medium shot of the young Taiwanese office worker holding a smartphone to his ear in a modern Taipei corridor, skeptical alert expression with natural normal blinking and subtle furrowed brow"
+    },
+    {
+      "id": "S12",
+      "chapter": "Ch.3 「末 4 碼」為何危險？精準詐騙拆解",
+      "type": "ai_video",
+      "seed": 2012,
+      "narration_en": "Spoofed inquiry links steal full card numbers, passwords, or OTP codes.",
+      "subtitles_zh": [
+        "也要提防偽造的「外洩查詢表單」連結，",
+        "專門騙取完整卡號、帳密與簡訊驗證碼。"
+      ],
+      "image_prompt": "Tight over-the-shoulder close-up of a person's hand pausing above a smartphone screen at a cafe table, abstract glowing crimson warning triangle hovering softly above the blurred glass display",
+      "video_prompt": "Slow over-the-shoulder close-up of a hand hovering cautiously above a glowing smartphone screen without tapping as a soft crimson warning triangle pulses gently over the out-of-focus display"
+    },
+    {
+      "id": "S13",
+      "chapter": "Ch.3 「末 4 碼」為何危險？精準詐騙拆解",
+      "type": "ai_video",
+      "seed": 2013,
+      "narration_en": "Most leaked records predated February; unneeded data kept online adds risk.",
+      "subtitles_zh": [
+        "外洩多為 2026 年 2 月前的舊紀錄，",
+        "不再需要的資料，留越久風險越大。"
+      ],
+      "image_prompt": "Dark modern glass archive vault overflowing with stacked translucent amber data cubes glowing dimly with dusty light beams in a navy server chamber, atmospheric volumetric depth",
+      "video_prompt": "Slow steady push-in toward a towering glass archive chamber stacked with glowing amber historical data cubes as subtle warning light ripples quietly across the older layers"
+    },
+    {
+      "id": "S14",
+      "chapter": "Ch.4 為何與全體員工有關",
+      "type": "ai_video",
+      "seed": 2014,
+      "narration_en": "Consumer breaches rarely stay personal—they quickly spill into our workplace.",
+      "subtitles_zh": [
+        "消費平台的個資外洩絕不只是私事，",
+        "風險很快就會外溢到我們的日常職場。"
+      ],
+      "image_prompt": "Elevated over-the-shoulder view across a sunlit modern Taipei office table, sharp focus on laptops, notebooks, coffee cups, and colleagues' gesturing hands collaborating warmly, indoor plants",
+      "video_prompt": "Gentle elevated tracking shot over a bright sunlit Taipei office table as colleagues' hands gesture warmly over laptops and coffee cups, natural daylight streaming through glass windows"
+    },
+    {
+      "id": "S15",
+      "chapter": "Ch.4 為何與全體員工有關",
+      "type": "ai_video",
+      "seed": 2015,
+      "narration_en": "Booking with work email can put corporate addresses on phishing lists.",
+      "subtitles_zh": [
+        "若用公司信箱幫客戶或部門線上訂位，",
+        "企業 Email 可能流進駭客釣魚名單。"
+      ],
+      "image_prompt": "Tight side-angle close-up of an employee's hands typing on a silver laptop keyboard at a sunlit desk, faint amber caution light reflecting along the dark bezel and blurred glass monitor",
+      "video_prompt": "Slow tight side-angle shot of an employee's hands typing briskly on a silver laptop keyboard while a faint amber caution glow pulses softly along the sleek dark monitor bezel"
+    },
+    {
+      "id": "S16",
+      "chapter": "Ch.4 為何與全體員工有關",
+      "type": "ai_video",
+      "seed": 2016,
+      "narration_en": "Attackers then send fake expense or dining emails targeting internal staff.",
+      "subtitles_zh": [
+        "攻擊者會寄出逼真的假報帳或訂位信，",
+        "對公司內部發動魚叉式釣魚攻擊。"
+      ],
+      "image_prompt": "Minimalist dark sapphire digital glass corridor where a glowing crimson envelope icon glides swiftly toward a translucent blue enterprise inbox shield, refined cinematic 3D aesthetic",
+      "video_prompt": "Smooth cinematic tracking shot along a dark sapphire glass conduit as a glowing crimson envelope icon glides smoothly toward a luminous blue enterprise inbox barrier that ripples with caution light"
+    },
+    {
+      "id": "S17",
+      "chapter": "Ch.4 為何與全體員工有關",
+      "type": "ai_video",
+      "seed": 2017,
+      "narration_en": "Vigilant frontline and admin staff protect both customers and colleagues.",
+      "subtitles_zh": [
+        "第一線客服與行政同仁提早識破假通知，",
+        "就能同步守住顧客與同事的安全。"
+      ],
+      "image_prompt": "Side three-quarter medium shot of a smiling Taiwanese female support specialist in teal blazer with sleek headset facing an eye-level monitor at frame left, warm smile, gaze focused squarely on screen, 50mm",
+      "video_prompt": "Smooth side three-quarter medium shot of the smiling Taiwanese female customer support specialist wearing a sleek headset, warm friendly professional smile while listening attentively, eyes focused squarely on the monitor screen at frame left with natural relaxed blinking while typing lightly"
+    },
+    {
+      "id": "S18",
+      "chapter": "Ch.5 全員四道防詐與個資防線",
+      "type": "ai_video",
+      "seed": 2018,
+      "narration_en": "Rule one: keep corporate emails and work passwords off consumer apps.",
+      "subtitles_zh": [
+        "防線一：公私帳號嚴格分離，",
+        "絕不在外部平台使用公司信箱或工作密碼。"
+      ],
+      "image_prompt": "Minimalist sunlit oak desk top-down angled shot showing a sleek navy corporate keycard on the left and a teal personal smartphone on the right separated by a crisp glowing cyan divider line",
+      "video_prompt": "Slow smooth glide across a clean sunlit oak desk as a subtle glowing cyan light barrier illuminates cleanly between a navy corporate keycard on the left and a personal smartphone on the right"
+    },
+    {
+      "id": "S19",
+      "chapter": "Ch.5 全員四道防詐與個資防線",
+      "type": "ai_video",
+      "seed": 2019,
+      "narration_en": "Rule two: never share full card numbers, CVVs, or OTPs.",
+      "subtitles_zh": [
+        "防線二：說得出你的個資，也不代表是官方，",
+        "絕不提供完整卡號、安全碼或驗證碼。"
+      ],
+      "image_prompt": "Side three-quarter medium shot of a young Taiwanese man in a sunlit room holding his phone up, eyes looking directly at the screen, warm window catchlights, calm confident smile, 50mm",
+      "video_prompt": "Smooth side three-quarter medium shot of the young Taiwanese man in warm sunlit daylight holding his smartphone directly in front of him, eyes focused squarely on the phone screen with natural normal blinking, calm confident smile and slight nod as his thumb taps to dismiss a suspicious alert"
+    },
+    {
+      "id": "S20",
+      "chapter": "Ch.5 全員四道防詐與個資防線",
+      "type": "ai_video",
+      "seed": 2020,
+      "narration_en": "Rule three: don't tap links—open official sites or call 165.",
+      "subtitles_zh": [
+        "防線三：不點可疑簡訊或信件連結，",
+        "自行開官網查證，或撥 165 反詐諮詢。"
+      ],
+      "image_prompt": "Tight over-the-shoulder close-up of an employee's hands typing cleanly on a silver laptop keyboard beside a bright monitor glowing with a crisp emerald padlock shield icon, optimistic daylight",
+      "video_prompt": "Smooth dolly-in over an employee's hands typing decisively on a laptop keyboard as a bright luminous emerald padlock shield blooms cleanly across the sunlit modern monitor screen"
+    },
+    {
+      "id": "S21",
+      "chapter": "Ch.5 全員四道防詐與個資防線",
+      "type": "ai_video",
+      "seed": 2021,
+      "narration_en": "Rule four: clean up outdated data and report phishing messages immediately.",
+      "subtitles_zh": [
+        "防線四：落實資料最小化與定期清理，",
+        "發現可疑釣魚或異常立即通報。"
+      ],
+      "image_prompt": "Crystal-clear digital glass vault where outdated amber cubes dissolve peacefully into sparkling emerald light particles inside concentric sapphire security rings, dark navy backdrop, refined 3D aesthetic",
+      "video_prompt": "Smooth cinematic shot inside a translucent digital vault as outdated amber data cubes dissolve cleanly into sparkling emerald particles while concentric sapphire security rings lock smoothly around the core"
+    },
+    {
+      "id": "S22",
+      "chapter": "Ch.5 全員四道防詐與個資防線",
+      "type": "infographic_card",
+      "narration_en": "Four simple habits—separate accounts, verify callers, navigate directly, and minimize old data—stop data-leak scams cold.",
+      "subtitles_zh": [
+        "帳號分離、查證來電、直開官網與減量留存，",
+        "徹底斬斷個資外洩後的二次詐騙鏈。"
+      ],
+      "card": {
+        "layout": "checklist",
+        "badge": "FOUR ESSENTIAL DEFENSES FOR EVERY EMPLOYEE",
+        "headline": "Four Daily Habits Against Data-Leak Scams",
+        "items": [
+          {
+            "num": "01",
+            "title": "Separate Work & Personal",
+            "desc": "Never use corporate email or work passwords on consumer apps"
+          },
+          {
+            "num": "02",
+            "title": "Verify Beyond Leaked Info",
+            "desc": "Never share full card, CVV, or OTP—verify officially or call 165"
+          },
+          {
+            "num": "03",
+            "title": "Go Direct, Never Click",
+            "desc": "Don't tap alert links; type official inquiry URLs yourself"
+          },
+          {
+            "num": "04",
+            "title": "Minimize Data & Report",
+            "desc": "Clean up outdated records and report phishing to InfoSec right away"
+          }
+        ],
+        "accent_color": "#10B981"
+      }
+    },
+    {
+      "id": "S23",
+      "chapter": "Ch.6 結語與行動呼籲",
+      "type": "ai_video",
+      "seed": 2023,
+      "narration_en": "Every pause to verify protects your wallet, customers, and company trust.",
+      "subtitles_zh": [
+        "每一次停下來查證的警覺，",
+        "都在守護你的荷包、顧客與公司信任。"
+      ],
+      "image_prompt": "Golden sunrise aerial view over modern glass office towers in Taipei with soft translucent sapphire light ribbons weaving peacefully across the skyline symbolizing digital trust",
+      "video_prompt": "Sweeping slow aerial sunrise shot gliding over Taipei's modern glass business district, golden morning sunlight illuminating skyscrapers as translucent sapphire light trails weave peacefully"
+    },
+    {
+      "id": "S24",
+      "chapter": "Ch.6 結語與行動呼籲",
+      "type": "infographic_card",
+      "narration_en": "Stay alert against impersonation scams, and report any suspicious links or emails to our Information Security Team immediately.",
+      "subtitles_zh": [
+        "慎防假冒官方的二次詐騙，",
+        "發現異狀，請立即通報資訊安全團隊！"
+      ],
+      "card": {
+        "layout": "closing",
+        "badge": "COURSE COMPLETE | STAY VIGILANT",
+        "headline": "Pause, Verify, and Protect Every Account",
+        "subheadline": "Never click suspicious refund or breach-check links—report phishing immediately",
+        "contact": "Security Contact: Information Security Team",
+        "accent_color": "#38BDF8",
+        "footer": "Security Awareness Training  |  EP02 inline Case Study"
+      }
+    }
+  ]
+}

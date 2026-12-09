@@ -16,10 +16,14 @@
 ├── docs/
 │   └── workflow_architecture.md           # 系統架構、GPU 選型、2026 CU 預算表與排錯指南
 ├── episodes/
-│   └── ep01_91app_supply_chain_ai_attack/
-│       ├── outline.md                     # EP01 影片大綱與事實查核摘要
-│       ├── script_bilingual.md            # EP01 完整英中對照逐字稿與分鏡節奏表
-│       └── storyboard.json                # EP01 機器可讀分鏡表（驅動 Colab Notebook）
+│   ├── ep01_91app_supply_chain_ai_attack/
+│   │   ├── outline.md                     # EP01 影片大綱與事實查核摘要
+│   │   ├── script_bilingual.md            # EP01 完整英中對照逐字稿與分鏡節奏表
+│   │   └── storyboard.json                # EP01 機器可讀分鏡表（驅動 Colab Notebook）
+│   └── ep02_inline_booking_data_breach/
+│       ├── outline.md                     # EP02 影片大綱與事實查核摘要
+│       ├── script_bilingual.md            # EP02 完整英中對照逐字稿與分鏡節奏表
+│       └── storyboard.json                # EP02 機器可讀分鏡表（驅動 Colab Notebook）
 └── scripts/
     ├── validate_storyboard.py             # 上雲前本機驗證工具（時長、字幕寬度、CLIP Token、CU 預估）
     └── build_notebook.py                  # 產生／同步更新 Colab Notebook 的建置腳本
@@ -32,6 +36,7 @@
 | 單元 | 標題 | 對象 | 預計片長 | 旁白／圖卡／字幕 | 狀態 |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **EP01** | [一個未更新的內部工具，最多 480 萬人可能受影響：從 91APP AI 滲透事件看全員資安防線](episodes/ep01_91app_supply_chain_ai_attack/outline.md) | 全體員工 | 約 2 分 20 秒 ～ 2 分 35 秒（預估約 146 秒） | 英語旁白＋英文圖卡＋繁中字幕 | Ready |
+| **EP02** | [一張餐廳訂位紀錄，為何變成精準詐騙入口？從 inline 訂位平台資安事件看全員防詐與個資防線](episodes/ep02_inline_booking_data_breach/outline.md) | 全體員工 | 約 2 分 20 秒 ～ 2 分 35 秒（預估約 145 秒） | 英語旁白＋英文圖卡＋繁中字幕 | Ready |
 
 ---
 
@@ -59,3 +64,5 @@ python3 scripts/validate_storyboard.py episodes/ep01_91app_supply_chain_ai_attac
 - 系統架構與 200 CU 預算規劃：[docs/workflow_architecture.md](docs/workflow_architecture.md)
 - EP01 影片大綱與事實查核：[episodes/ep01_91app_supply_chain_ai_attack/outline.md](episodes/ep01_91app_supply_chain_ai_attack/outline.md)
 - EP01 英中逐字稿：[episodes/ep01_91app_supply_chain_ai_attack/script_bilingual.md](episodes/ep01_91app_supply_chain_ai_attack/script_bilingual.md)
+- EP02 影片大綱與事實查核：[episodes/ep02_inline_booking_data_breach/outline.md](episodes/ep02_inline_booking_data_breach/outline.md)
+- EP02 英中逐字稿：[episodes/ep02_inline_booking_data_breach/script_bilingual.md](episodes/ep02_inline_booking_data_breach/script_bilingual.md)
