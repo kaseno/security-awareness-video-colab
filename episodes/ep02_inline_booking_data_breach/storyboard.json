@@ -156,14 +156,14 @@
       "id": "S07",
       "chapter": "Ch.2 關鍵時間軸與平台應變",
       "type": "ai_video",
-      "seed": 2007,
+      "seed": 2107,
       "narration_en": "inline began notifying affected users and opened an official inquiry form.",
       "subtitles_zh": [
         "業者通知受影響者，並於官網 inline.app",
         "提供查詢表單（7 個工作天內回覆）。"
       ],
-      "image_prompt": "Clean over-the-shoulder close-up of hands typing on a silver laptop in a bright Taipei office, screen showing an abstract sapphire verification portal with a luminous cyan checkmark shield",
-      "video_prompt": "Smooth over-the-shoulder close-up of hands typing calmly on the silver laptop as the sapphire verification portal glows softly and a luminous cyan checkmark shield locks cleanly into place"
+      "image_prompt": "Clean over-the-shoulder shot of hands typing on a stationary silver laptop resting firmly on a bright Taipei office desk, minimalist sapphire screen with a single glowing cyan checkmark shield icon",
+      "video_prompt": "Static locked-off tripod shot over the shoulder of hands typing gently on a stationary silver laptop resting firmly on the office desk, laptop body and sapphire screen stay completely motionless and fixed in place while the cyan shield glows steadily"
     },
     {
       "id": "S08",
@@ -346,14 +346,14 @@
       "id": "S20",
       "chapter": "Ch.5 全員四道防詐與個資防線",
       "type": "ai_video",
-      "seed": 2020,
+      "seed": 2120,
       "narration_en": "Rule three: don't tap links—open official sites or call 165.",
       "subtitles_zh": [
         "防線三：不點可疑簡訊或信件連結，",
         "自行開官網查證，或撥 165 反詐諮詢。"
       ],
-      "image_prompt": "Tight over-the-shoulder close-up of an employee's hands typing cleanly on a silver laptop keyboard beside a bright monitor glowing with a crisp emerald padlock shield icon, optimistic daylight",
-      "video_prompt": "Smooth dolly-in over an employee's hands typing decisively on a laptop keyboard as a bright luminous emerald padlock shield blooms cleanly across the sunlit modern monitor screen"
+      "image_prompt": "Clean over-the-shoulder shot of an employee's hands typing on a stationary silver laptop resting firmly on a sunlit desk, minimalist emerald screen with a single crisp silver padlock icon, optimistic daylight",
+      "video_prompt": "Static locked-off tripod close-up of an employee's hands typing calmly on a stationary silver laptop resting firmly on the sunlit desk, laptop body and emerald padlock screen remain completely steady and motionless in place, soft daylight"
     },
     {
       "id": "S21",
