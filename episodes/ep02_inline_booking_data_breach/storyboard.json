@@ -47,7 +47,7 @@
       "id": "S02",
       "chapter": "Ch.1 開場與事件衝擊",
       "type": "ai_video",
-      "seed": 2002,
+      "seed": 2102,
       "narration_en": "Imagine a text naming your restaurant and your card's last four digits.",
       "subtitles_zh": [
         "想像一則簡訊竟準確說出你去過的餐廳，",
@@ -229,7 +229,7 @@
       "id": "S11",
       "chapter": "Ch.3 「末 4 碼」為何危險？精準詐騙拆解",
       "type": "ai_video",
-      "seed": 2011,
+      "seed": 2111,
       "narration_en": "Fake restaurant, platform, or bank callers claim refunds or payment errors.",
       "subtitles_zh": [
         "歹徒假冒餐廳、平台或銀行來電，",
@@ -333,7 +333,7 @@
       "id": "S19",
       "chapter": "Ch.5 全員四道防詐與個資防線",
       "type": "ai_video",
-      "seed": 2019,
+      "seed": 2119,
       "narration_en": "Rule two: never share full card numbers, CVVs, or OTPs.",
       "subtitles_zh": [
         "防線二：說得出你的個資，也不代表是官方，",
