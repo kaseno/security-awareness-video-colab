@@ -192,7 +192,7 @@
           {
             "step": "STEP 3",
             "title": "Steal Full Access",
-            "desc": "Trick victims into phishing links, ATM transfers, or revealing card, CVV, OTP"
+            "desc": "Trick victims into phishing links, ATM transfers, or revealing full card, CVV, OTP"
           }
         ],
         "callout": "Card last-4 digits alone cannot charge you—scammers exploit them to build instant credibility",
@@ -314,7 +314,7 @@
         "就能同步守住顧客與同事的安全。"
       ],
       "image_prompt": "Side three-quarter medium shot of a smiling Taiwanese female support specialist in teal blazer with sleek headset facing an eye-level monitor at frame left, warm smile, gaze focused squarely on screen, 50mm",
-      "video_prompt": "Smooth side three-quarter medium shot of the smiling Taiwanese female customer support specialist wearing a sleek headset, warm friendly professional smile while listening attentively, eyes focused squarely on the monitor screen at frame left with natural relaxed blinking while typing lightly"
+      "video_prompt": "Smooth side three-quarter medium shot of the smiling Taiwanese female customer support specialist wearing a sleek headset, warm friendly closed-lip smile while listening attentively, eyes focused squarely on the monitor screen at frame left with natural relaxed blinking while typing lightly"
     },
     {
       "id": "S18",
