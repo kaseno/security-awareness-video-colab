@@ -47,8 +47,8 @@
 
 | 鏡頭 | 類型 | 英文旁白（Narration） | 繁體中文字幕（Subtitles） | 視覺畫面說明 |
 | :--- | :--- | :--- | :--- | :--- |
-| **S14** | `ai_video` | Consumer breaches rarely stay personal—they quickly spill into our workplace. | 消費平台的個資外洩絕不只是私事，<br>風險很快就會外溢到我們的日常職場。 | 陽光灑落的台北辦公室過肩鏡頭：聚焦同仁圍桌討論、筆電與咖啡杯的日常工作協作場景。 |
-| **S15** | `ai_video` | Booking with work email can put corporate addresses on phishing lists. | 若用公司信箱幫客戶或部門線上訂位，<br>企業 Email 可能流進駭客釣魚名單。 | 辦公桌側面手部特寫：員工在銀色筆電鍵盤上輸入信箱，螢幕邊框映出一道微弱琥珀警示光。 |
+| **S14** | `ai_video` | Consumer breaches rarely stay personal—they quickly spill into our workplace. | 消費平台的個資外洩絕不只是私事，<br>風險很快就會外溢到我們的日常職場。 | 陽光灑落的台北玻璃會議室平視廣角：同仁圍坐整潔原木會議桌平靜討論，筆記本與咖啡杯整齊擺放。 |
+| **S15** | `ai_video` | Booking with work email can put corporate addresses on phishing lists. | 若用公司信箱幫客戶或部門線上訂位，<br>企業 Email 可能流進駭客釣魚名單。 | 固定腳架正向過肩中景：員工端坐整潔辦公桌前敲擊平直桌面鍵盤，正前方螢幕穩固不動並映出微弱琥珀光。 |
 | **S16** | `ai_video` | Attackers then send fake expense or dining emails targeting internal staff. | 攻擊者會寄出逼真的假報帳或訂位信，<br>對公司內部發動魚叉式釣魚攻擊。 | 現代辦公桌電腦螢幕視覺隱喻：赤紅發光信封朝深藍企業信箱防護盾逼近。 |
 | **S17** | `ai_video` | Vigilant frontline and admin staff protect both customers and colleagues. | 第一線客服與行政同仁提早識破假通知，<br>就能同步守住顧客與同事的安全。 | 商務休閒客服專員側面 3/4 中景（50mm）：面帶親切微笑專注聆聽（無對嘴）、配戴耳麥平視左側螢幕中央並自然眨眼敲鍵盤。 |
 

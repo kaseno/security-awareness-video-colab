@@ -268,27 +268,27 @@
       "id": "S14",
       "chapter": "Ch.4 為何與全體員工有關",
       "type": "ai_video",
-      "seed": 2014,
+      "seed": 2114,
       "narration_en": "Consumer breaches rarely stay personal—they quickly spill into our workplace.",
       "subtitles_zh": [
         "消費平台的個資外洩絕不只是私事，",
         "風險很快就會外溢到我們的日常職場。"
       ],
-      "image_prompt": "Elevated over-the-shoulder view across a sunlit modern Taipei office table, sharp focus on laptops, notebooks, coffee cups, and colleagues' gesturing hands collaborating warmly, indoor plants",
-      "video_prompt": "Gentle elevated tracking shot over a bright sunlit Taipei office table as colleagues' hands gesture warmly over laptops and coffee cups, natural daylight streaming through glass windows"
+      "image_prompt": "Wide eye-level shot across a bright sunlit modern Taipei glass conference room, colleagues seated calmly around a clean oak table with closed notebooks, coffee cups, and tidy desk plants, architectural documentary photography",
+      "video_prompt": "Slow subtle dolly-in wide shot across a bright sunlit modern Taipei glass conference room as colleagues seated around a clean oak table listen calmly and nod slightly in quiet discussion, soft daylight streaming through floor-to-ceiling windows"
     },
     {
       "id": "S15",
       "chapter": "Ch.4 為何與全體員工有關",
       "type": "ai_video",
-      "seed": 2015,
+      "seed": 2115,
       "narration_en": "Booking with work email can put corporate addresses on phishing lists.",
       "subtitles_zh": [
         "若用公司信箱幫客戶或部門線上訂位，",
         "企業 Email 可能流進駭客釣魚名單。"
       ],
-      "image_prompt": "Tight side-angle close-up of an employee's hands typing on a silver laptop keyboard at a sunlit desk, faint amber caution light reflecting along the dark bezel and blurred glass monitor",
-      "video_prompt": "Slow tight side-angle shot of an employee's hands typing briskly on a silver laptop keyboard while a faint amber caution glow pulses softly along the sleek dark monitor bezel"
+      "image_prompt": "Straight-on symmetrical over-the-shoulder medium shot behind an employee seated squarely at a clean Taipei desk, hands typing on a straight rectangular desktop keyboard directly before a centered dark monitor with subtle amber edge glow",
+      "video_prompt": "Static locked-off tripod shot behind an employee seated squarely at a clean desk, hands typing gently on a straight level desktop keyboard while the centered dark monitor stays completely motionless and fixed in place, soft amber edge reflection"
     },
     {
       "id": "S16",
