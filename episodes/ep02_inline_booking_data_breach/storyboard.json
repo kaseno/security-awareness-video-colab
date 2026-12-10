@@ -162,7 +162,7 @@
         "業者通知受影響者，並於官網 inline.app",
         "提供查詢表單（7 個工作天內回覆）。"
       ],
-      "image_prompt": "Static eye-level shot of a stationary silver laptop centered on a bright Taipei office desk, keyboard level and square to frame, plain sapphire screen with one large glowing cyan checkmark shield icon",
+      "image_prompt": "Minimalist straight-on eye-level shot of one single unbranded silver laptop centered on an empty bright Taipei desk, level straight keyboard, solid plain sapphire screen with one centered cyan shield icon",
       "video_prompt": "Static locked-off tripod shot of the stationary silver laptop on the bright office desk, laptop body, keyboard and sapphire screen stay completely still and level, only the cyan shield icon glows and pulses gently, soft daylight, no hands or people enter the frame"
     },
     {
@@ -248,7 +248,7 @@
         "也要提防偽造的「外洩查詢表單」連結，",
         "專門騙取完整卡號、帳密與簡訊驗證碼。"
       ],
-      "image_prompt": "Tight over-the-shoulder close-up of a hand holding a smartphone at a cafe table, thumb resting on the phone edge, screen showing one large crimson warning triangle on a plain dark background",
+      "image_prompt": "Tight macro close-up of one hand holding a sleek black smartphone over a cafe table, thumb on outer edge, plain solid dark screen showing only one glowing red geometric triangle, no interface",
       "video_prompt": "Static close-up of a hand holding a smartphone still above a cafe table, thumb resting on the phone edge away from the screen, a single crimson warning triangle pulses gently on the plain dark display, nothing is tapped"
     },
     {
@@ -287,8 +287,8 @@
         "若用公司信箱幫客戶或部門線上訂位，",
         "企業 Email 可能流進駭客釣魚名單。"
       ],
-      "image_prompt": "Rear over-the-shoulder medium shot of an employee seated at a clean Taipei desk, head at frame left, hands resting on a level straight keyboard, centered dark monitor with subtle amber edge glow",
-      "video_prompt": "Static locked-off tripod shot over the employee's shoulder, hands resting lightly on the level desktop keyboard, monitor and keyboard stay completely still and straight, soft amber edge glow pulses slowly on the dark screen"
+      "image_prompt": "Rear over-the-shoulder medium shot of one employee at an empty Taipei desk, head at frame left, hands resting beside one straight black keyboard facing one blank dark monitor with amber edge glow",
+      "video_prompt": "Static locked-off tripod shot over the employee's shoulder, both hands resting calmly beside the single straight desktop keyboard, the single dark monitor and keyboard stay completely still and straight while a soft amber edge glow pulses slowly"
     },
     {
       "id": "S16",
@@ -326,7 +326,7 @@
         "防線一：公私帳號嚴格分離，",
         "絕不在外部平台使用公司信箱或工作密碼。"
       ],
-      "image_prompt": "Top-down flat lay of a clean sunlit oak desk, a plain navy keycard on the left and a plain teal smartphone lying face-down on the right, separated by a crisp glowing cyan light line",
+      "image_prompt": "Minimalist top-down flat lay on empty oak wood, a smooth blank navy matte card on left and a smooth blank face-down teal phone on right, divided by a glowing cyan vertical light beam",
       "video_prompt": "Static overhead shot of the clean sunlit oak desk, the navy keycard and face-down smartphone stay perfectly still while the cyan light line between them glows brighter, no hands or people enter the frame"
     },
     {
@@ -352,7 +352,7 @@
         "防線三：不點可疑簡訊或信件連結，",
         "自行開官網查證，或撥 165 反詐諮詢。"
       ],
-      "image_prompt": "Static eye-level shot of a stationary silver laptop on a sunlit desk, keyboard level and square to frame, plain emerald screen with one large crisp silver padlock icon, optimistic daylight",
+      "image_prompt": "Minimalist straight-on eye-level shot of one single unbranded silver laptop centered on an empty sunlit oak desk, level straight keyboard, solid plain emerald screen with one centered glowing silver padlock icon",
       "video_prompt": "Static locked-off tripod shot of the stationary silver laptop on the sunlit desk, laptop body, keyboard and emerald screen stay completely still and level while the silver padlock icon glows brighter and settles, soft daylight, no hands or people enter the frame"
     },
     {
