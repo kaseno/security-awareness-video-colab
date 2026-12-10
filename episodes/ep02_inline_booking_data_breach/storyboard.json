@@ -203,7 +203,7 @@
       "id": "S09",
       "chapter": "Ch.3 「末 4 碼」為何危險？精準詐騙拆解",
       "type": "ai_video",
-      "seed": 2009,
+      "seed": 2109,
       "narration_en": "Payment gateway TapPay kept full card numbers and CVVs off inline.",
       "subtitles_zh": [
         "刷卡由 PCI DSS 金流 TapPay 隔離處理，",
@@ -268,7 +268,7 @@
       "id": "S14",
       "chapter": "Ch.4 為何與全體員工有關",
       "type": "ai_video",
-      "seed": 2114,
+      "seed": 2214,
       "narration_en": "Consumer breaches rarely stay personal—they quickly spill into our workplace.",
       "subtitles_zh": [
         "消費平台的個資外洩絕不只是私事，",
@@ -281,7 +281,7 @@
       "id": "S15",
       "chapter": "Ch.4 為何與全體員工有關",
       "type": "ai_video",
-      "seed": 2115,
+      "seed": 2215,
       "narration_en": "Booking with work email can put corporate addresses on phishing lists.",
       "subtitles_zh": [
         "若用公司信箱幫客戶或部門線上訂位，",
@@ -320,7 +320,7 @@
       "id": "S18",
       "chapter": "Ch.5 全員四道防詐與個資防線",
       "type": "ai_video",
-      "seed": 2018,
+      "seed": 2118,
       "narration_en": "Rule one: keep corporate emails and work passwords off consumer apps.",
       "subtitles_zh": [
         "防線一：公私帳號嚴格分離，",
