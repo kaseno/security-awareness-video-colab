@@ -58,9 +58,9 @@
 
 | 鏡頭 | 類型 | 英文旁白（Narration） | 繁體中文字幕（Subtitles） | 視覺畫面說明 |
 | :--- | :--- | :--- | :--- | :--- |
-| **S18** | `ai_video` | Rule one: keep corporate emails and work passwords off consumer apps. | 防線一：公私帳號嚴格分離，<br>絕不在外部平台使用公司信箱或工作密碼。 | 陽光橡木桌正俯拍定鏡：左側深藍無字企業卡與右側朝下擺放的青綠手機完全靜止，中央青色光線清楚分隔兩側。 |
+| **S18** | `ai_video` | Rule one: keep corporate emails and work passwords off consumer apps. | 防線一：公私帳號嚴格分離，<br>絕不在外部平台使用公司信箱或工作密碼。 | 深色攝影棚微距定鏡：左側深藍霧面盾牌與右側青綠霧面盾牌由中央青色光牆清楚隔離，象徵公私分離。 |
 | **S19** | `ai_video` | Rule two: never share full card numbers, CVVs, or OTPs. | 防線二：說得出你的個資，也不代表是官方，<br>絕不提供完整卡號、安全碼或驗證碼。 | 溫暖窗光側面 3/4 中景（50mm）：年輕男子雙眼直視手中手機螢幕、自然眨眼並帶自信微笑輕點關閉可疑警示。 |
-| **S20** | `ai_video` | Rule three: don't tap links—open official sites or call 165. | 防線三：不點可疑簡訊或信件連結，<br>自行開官網查證，或撥 165 反詐諮詢。 | 陽光辦公桌平視定鏡：銀色筆電水平靜止置於桌面（無人手入鏡），翡翠綠純色螢幕中央亮起清晰銀色鎖頭圖示。 |
+| **S20** | `ai_video` | Rule three: don't tap links—open official sites or call 165. | 防線三：不點可疑簡訊或信件連結，<br>自行開官網查證，或撥 165 反詐諮詢。 | 陽光橡木桌平視定鏡：無邊框黑色桌上型螢幕靜止置中（無人手入鏡），翡翠綠純色畫面中央亮起清晰銀色鎖頭。 |
 | **S21** | `ai_video` | Rule four: clean up outdated data and report phishing messages immediately. | 防線四：落實資料最小化與定期清理，<br>發現可疑釣魚或異常立即通報。 | 科技感潔淨資料室：過期的琥珀光點在安全邊界內平順淨化消散為翡翠綠保護光環。 |
 | **S22** | `infographic_card` | Four simple habits—separate accounts, verify callers, navigate directly, and minimize old data—stop data-leak scams cold. | 帳號分離、查證來電、直開官網與減量留存，<br>徹底斬斷個資外洩後的二次詐騙鏈。 | 全員四道防線英文總結圖卡（2×2 卡片條列四大日常習慣）。 |
 
